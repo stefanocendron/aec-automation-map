@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEC Automation Map — what AI can do in an architecture practice today</title>
+<meta name="description" content="44 architecture-practice workflows on the RIBA Plan of Work, each with a dated verdict: automatable now, partial, or not yet. Public, updated weekly, challengeable with a reason.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+ body{margin:0;padding:28px;background:#020617;color:#e2e8f0;font-family:'JetBrains Mono',monospace;overflow-wrap:anywhere}
+ *{box-sizing:border-box;min-width:0}
+ h1{font-size:19px;margin:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .ver{font-size:10px;color:#64748b;font-weight:400}
+ .dot{width:10px;height:10px;border-radius:50%;background:#34d399;animation:p 2s infinite}
+ @keyframes p{50%{opacity:.3}}
+ .intro{font-size:12px;line-height:1.55;color:#cbd5e1;max-width:900px;margin-bottom:10px}
+ .intro b{color:#fff}
+ .howto{font-size:10.5px;line-height:1.6;color:#94a3b8;max-width:900px;margin-bottom:14px}
+ .howto a,.sub a,footer a{color:#7dd3fc;text-decoration:none}
+ .nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+ .nav a{font-size:10px;color:#cbd5e1;background:#0f172a;border:1px solid #1e293b;border-radius:999px;padding:4px 10px;text-decoration:none}
+ .stats{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+ .stat{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px 16px;font-size:11px}
+ .stat b{display:block;font-size:20px}
+ .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px;align-items:start}
+ .band{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:12px}
+ .btitle{font-size:12px;font-weight:700;letter-spacing:.5px}
+ .bsub{font-size:9px;color:#64748b;margin:2px 0 10px}
+ .node{border:1.5px solid;border-radius:8px;padding:10px;margin-bottom:8px;background:#0f172a}
+ .nid{font-size:8px;color:#64748b;margin-bottom:4px}
+ .ntitle{font-size:11px;font-weight:700;line-height:1.35}
+ .ndetail{font-size:9px;color:#94a3b8;margin-top:3px;line-height:1.4}
+ .nrow{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:9px;flex-wrap:wrap}
+ .dim{color:#64748b}
+ .pill{color:#020617;font-weight:700;border-radius:4px;padding:1px 7px;font-size:9px;white-space:nowrap}
+ .empty{font-size:10px;color:#475569;padding:16px 4px}
+ .legend{margin:16px 0 0;font-size:10px;color:#94a3b8;display:flex;gap:8px 18px;flex-wrap:wrap;line-height:1.6}
+ footer{font-size:10px;color:#94a3b8;margin-top:14px;line-height:1.7}
+ @media (max-width:600px){body{padding:14px} h1{font-size:16px} .ntitle{font-size:12px} .ndetail,.nrow{font-size:10px}}
+</style></head><body>
+<h1><span class="dot"></span>AEC Automation Map <span class="ver">public preview · v0.2</span></h1>
+<div class="intro"><b>Which workflows in an architecture practice can AI do today — and which can't?</b>
+44 workflows on the RIBA Plan of Work (2020) skeleton — stage groupings simplified — each with a dated verdict: <b>automatable now</b>, <b>partial</b> (possible with an expert in the loop), or <b>not yet</b>. Evidence is gathered weekly; verdicts move only when a cited reason says they should.</div>
+<div class="howto"><b>How to read a card.</b> Verdict pill · confidence (H/M/L — how solid the evidence is) · number of evidence items · who carries the pain and how long it takes per week · date last reviewed. Red cards are honest: the judgement and liability zones stay red until proven otherwise.
+<b>Think a verdict is wrong?</b> Say so with a reason — linked evidence, or what you see in your own practice — and the map changes: <a href="https://www.linkedin.com/in/stefanocendron">message Stefano Cendron on LinkedIn</a>. Curated by Stefano Cendron (ex-Bentley Advisory, 7 years in BIM and information management on £1.5–8bn projects). Workflow IDs (N001–N044) are stable references — quote them when you challenge a verdict.</div>
+<div class="nav"><a href="#band-0">ALL STAGES</a><a href="#band-1">STAGES 0–2</a><a href="#band-2">STAGES 2–3</a><a href="#band-3">STAGE 4</a><a href="#band-4">STAGES 5–6</a><a href="#band-5">STAGE 7</a></div>
+<div class="stats">
+ <div class="stat" style="border-color:#34d399"><b style="color:#34d399">18</b>automatable NOW</div>
+ <div class="stat" style="border-color:#fbbf24"><b style="color:#fbbf24">21</b>PARTIAL today</div>
+ <div class="stat" style="border-color:#fb7185"><b style="color:#fb7185">5</b>NOT YET / maybe never</div>
+ <div class="stat"><b>44</b>workflows tracked · last reviewed 2026-10-22</div>
+</div>
+<div class="wrap">
+      <div class="band" id="band-0">
+        <div class="btitle">ALL STAGES · 0–7</div>
+        <div class="bsub">practice-wide, every project phase</div>
+        
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N001 · 0–7 (all)</div>
+          <div class="ntitle">Document search &amp; retrieval</div>
+          <div class="ndetail">natural-language Q&amp;A over the practice&#x27;s project files</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence H</span>
+            <span class="ev">2 evidence items</span></div>
+          <div class="nrow dim">all staff / 2–4 hrs each per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N002 · 0–7 (all)</div>
+          <div class="ntitle">Folder &amp; naming compliance watching</div>
+          <div class="ndetail">auto-flag non-compliant files against ISO 19650 conventions</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence H</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">BIM/info managers / 3–5 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N007 · 0–7 (all)</div>
+          <div class="ntitle">Meeting notes → actions</div>
+          <div class="ndetail">summarise, extract actions, owners, deadlines, file to project</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence H</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">all staff / 1–3 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N009 · 0–7 (all)</div>
+          <div class="ntitle">Deadline &amp; deliverable reminders</div>
+          <div class="ndetail">proactive alerts across the team</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence H</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">PMs / 1–2 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N015 · 0–7 (all)</div>
+          <div class="ntitle">Email triage &amp; routing</div>
+          <div class="ndetail">classify inbound project emails, extract actions/owners, route to project, draft low-stakes replies</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">all staff / 2–5 hrs each per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N016 · 0–7 (all)</div>
+          <div class="ntitle">Internal standards &amp; QA-manual Q&amp;A</div>
+          <div class="ndetail">natural-language answers grounded in the practice&#x27;s own QA manual/standards library</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">all staff / 1–2 hrs each per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N017 · 0–7 (all)</div>
+          <div class="ntitle">Timesheet prefill &amp; QA</div>
+          <div class="ndetail">draft the week&#x27;s timesheets from calendar + project activity; flag gaps before approval</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">all staff / 1–2 hrs each per week; directors chasing / 2–3 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N019 · 0–7 (all)</div>
+          <div class="ntitle">Stage-gate lessons-learned capture</div>
+          <div class="ndetail">post-stage interviews + correspondence → structured lessons-learned entries in the practice KB</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">associates/directors / 2–3 hrs per stage gate</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N020 · 0–7 (all)</div>
+          <div class="ntitle">CPD &amp; training records</div>
+          <div class="ndetail">track CPD hours vs ARB/RIBA requirements, summarise attended events into records, flag gaps</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">practice managers / 1–3 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N027 · 0–7 (all)</div>
+          <div class="ntitle">Client meeting briefs</div>
+          <div class="ndetail">one-page dossier per client (history, live issues, open decisions) before each meeting</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">directors / 1–2 hrs per client meeting</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+      </div>
+      <div class="band" id="band-1">
+        <div class="btitle">STAGES 0–2 · Strategy, Brief & Concept</div>
+        <div class="bsub">strategic definition, preparation and briefing, concept design</div>
+        
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N003 · 1–2</div>
+          <div class="ntitle">New project setup</div>
+          <div class="ndetail">folder structure, naming rules, templates generated automatically</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence H</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">BIM manager / 2–3 hrs per project start</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N004 · 1–2</div>
+          <div class="ntitle">BEP / EIR drafting</div>
+          <div class="ndetail">first-draft generation from project parameters + ISO 19650 templates</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">info managers / 4–8 hrs per bid</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N018 · 0–2</div>
+          <div class="ntitle">Fee proposal / PQQ first draft</div>
+          <div class="ndetail">assemble fee proposals and pre-qualification responses from past project data, CVs, boilerplate</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">directors / 4–8 hrs per bid</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N021 · 0–2</div>
+          <div class="ntitle">Site research pack</div>
+          <div class="ndetail">planning history, LPA constraints, flood zone, conservation/TPO, transport and title compiled into a standard pack with sources</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects / 4–8 hrs per site</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N022 · 0–2</div>
+          <div class="ntitle">Planning policy digest</div>
+          <div class="ndetail">local plan + NPPF + relevant SPDs summarised into a per-project constraint sheet, quote-grounded</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects / 3–6 hrs per project</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N023 · 0–2</div>
+          <div class="ntitle">Brief interrogation &amp; gap detection</div>
+          <div class="ndetail">transcribe client interviews → structured brief; contradictions and gaps flagged as questions back to the client</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects / 3–6 hrs per brief</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N024 · 0–2</div>
+          <div class="ntitle">Precedent &amp; benchmark research</div>
+          <div class="ndetail">find comparable projects (typology/scale/budget), summarise into precedent cards</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects / 3–5 hrs per concept start</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N025 · 0–2</div>
+          <div class="ntitle">Feasibility massing &amp; yield studies</div>
+          <div class="ndetail">early-stage massing/yield options generated against planning constraints</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence L</span>
+            <span class="ev">2 evidence items</span></div>
+          <div class="nrow dim">architects / 1–2 weeks per feasibility</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N026 · 0–2</div>
+          <div class="ntitle">Risk register seeding</div>
+          <div class="ndetail">draft project risk register from lessons-learned KB + project parameters</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">PMs / 2–4 hrs per project start</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+      </div>
+      <div class="band" id="band-2">
+        <div class="btitle">STAGES 2–3 · Design Development & Coordination</div>
+        <div class="bsub">design authoring, design judgement, spatial coordination, planning</div>
+        
+        <div class="node" style="border-color:#fb7185;background:rgba(136,19,55,0.4)">
+          <div class="nid">N011 · 3–4</div>
+          <div class="ntitle">Design authoring</div>
+          <div class="ndetail">live Revit/CAD model creation and editing by agents</div>
+          <div class="nrow"><span class="pill" style="background:#fb7185">NOT YET</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects / major</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fb7185;background:rgba(136,19,55,0.4)">
+          <div class="nid">N012 · 3–5</div>
+          <div class="ntitle">Design judgement &amp; coordination decisions</div>
+          <div class="ndetail">signing off clash resolution, design choices</div>
+          <div class="nrow"><span class="pill" style="background:#fb7185">NOT YET</span>
+            <span class="conf">confidence H</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">lead architects / major</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fb7185;background:rgba(136,19,55,0.4)">
+          <div class="nid">N013 · 3</div>
+          <div class="ntitle">Planning submission assembly</div>
+          <div class="ndetail">pull together documents/drawings for authorities</div>
+          <div class="nrow"><span class="pill" style="background:#fb7185">NOT YET</span>
+            <span class="conf">confidence L</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects / 4–8 hrs per submission</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N028 · 3–4</div>
+          <div class="ntitle">Building-regulations first-pass check</div>
+          <div class="ndetail">UK building regs (Parts B, L, M…) checked against drawing/model info; likely failures flagged</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence L</span>
+            <span class="ev">2 evidence items</span></div>
+          <div class="nrow dim">architects/technologists / 4–10 hrs per stage</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N029 · 3</div>
+          <div class="ntitle">Design-report drafting</div>
+          <div class="ndetail">written design &amp; access statement / design report drafts from decisions and options</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects / 6–12 hrs per submission</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N030 · 3–4</div>
+          <div class="ntitle">Area schedule verification</div>
+          <div class="ndetail">GIA/NIA schedules checked vs model data + brief targets; variance alerts</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects / 2–4 hrs per issue</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N031 · 3</div>
+          <div class="ntitle">Design options log &amp; decision trace</div>
+          <div class="ndetail">structured audit trail of options considered/rejected with rationale</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">lead architects / 2–3 hrs per week in concept</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+      </div>
+      <div class="band" id="band-3">
+        <div class="btitle">STAGE 4 · Technical Design</div>
+        <div class="bsub">coordination, detailing, information</div>
+        
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N005 · 4</div>
+          <div class="ntitle">Overnight IFC/model data validation</div>
+          <div class="ndetail">scheduled QA reports on exported data</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">BIM coordinators / 3–6 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N006 · 4</div>
+          <div class="ntitle">Drawing register auto-update</div>
+          <div class="ndetail">sync register with issued files</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">document controllers / 2–4 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N010 · 4–5</div>
+          <div class="ntitle">Submittal/RFI triage</div>
+          <div class="ndetail">classify, route, draft first-pass responses</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects / 3–6 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N032 · 4</div>
+          <div class="ntitle">Specification drafting assist</div>
+          <div class="ndetail">NBS-style specification sections drafted from project params + product selections</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects/technologists / 6–12 hrs per project</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N033 · 4</div>
+          <div class="ntitle">Product substitution research</div>
+          <div class="ndetail">spec&#x27;d product discontinued/EOL → equivalent candidates with datasheets + compliance notes</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects/technologists / 2–5 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N034 · 4</div>
+          <div class="ntitle">Detail library search</div>
+          <div class="ndetail">natural-language search over the practice&#x27;s own detail library + precedent detailing</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">technologists / 2–4 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N035 · 4</div>
+          <div class="ntitle">Schedule extraction (doors/windows)</div>
+          <div class="ndetail">generate and reconcile element schedules from model exports</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">technologists / 3–6 hrs per stage</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N036 · 4</div>
+          <div class="ntitle">Drawing QA before issue</div>
+          <div class="ndetail">title blocks, numbering, layer/annotation standards checked pre-issue</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">info managers / 2–4 hrs per issue</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N037 · 4</div>
+          <div class="ntitle">Coordination meeting packs</div>
+          <div class="ndetail">agenda + model status + open clashes compiled automatically for coordination meetings</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">BIM coordinators / 2–4 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N040 · 4–5</div>
+          <div class="ntitle">Tender document analysis</div>
+          <div class="ndetail">obligations, returnables and deadlines extracted from tender packs into a matrix</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">PMs/directors / 4–8 hrs per tender</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+      </div>
+      <div class="band" id="band-4">
+        <div class="btitle">STAGES 5–6 · Manufacturing & Construction</div>
+        <div class="bsub">site, manufacturing, handover prep</div>
+        
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N008 · 5–6</div>
+          <div class="ntitle">Scheduled reporting</div>
+          <div class="ndetail">compile weekly/monthly progress + KPI reports automatically</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence H</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">PMs / 2–4 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fb7185;background:rgba(136,19,55,0.4)">
+          <div class="nid">N014 · 6–7</div>
+          <div class="ntitle">As-built verification</div>
+          <div class="ndetail">compare field reality vs model/records</div>
+          <div class="nrow"><span class="pill" style="background:#fb7185">NOT YET</span>
+            <span class="conf">confidence L</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">contractors / major</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N038 · 5</div>
+          <div class="ntitle">Site visit report drafting</div>
+          <div class="ndetail">photos + voice notes from site visits → structured visit report draft + photo log</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">architects/contract admins / 3–6 hrs per visit</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N039 · 5</div>
+          <div class="ntitle">Design-change log maintenance</div>
+          <div class="ndetail">change requests, impact notes and status assembled from emails/minutes into one log</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">PMs / 2–4 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N041 · 6</div>
+          <div class="ntitle">Handover O&amp;M assembly</div>
+          <div class="ndetail">collate O&amp;M docs, certificates, warranties into a structured handover pack</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">info managers / 8–20 hrs per handover</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#fb7185;background:rgba(136,19,55,0.4)">
+          <div class="nid">N042 · 5</div>
+          <div class="ntitle">Site-condition photo QA</div>
+          <div class="ndetail">compare site photos vs drawings/model for installed-vs-drawn discrepancies</div>
+          <div class="nrow"><span class="pill" style="background:#fb7185">NOT YET</span>
+            <span class="conf">confidence L</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">contract admins / major</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+        <div class="node" style="border-color:#34d399;background:rgba(6,78,59,0.4)">
+          <div class="nid">N044 · 6–7</div>
+          <div class="ntitle">Case-study &amp; POE drafting</div>
+          <div class="ndetail">completed-project case studies + post-occupancy data digested for marketing and learning</div>
+          <div class="nrow"><span class="pill" style="background:#34d399">NOW</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">marketing/associates / 3–6 hrs per case study</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+      </div>
+      <div class="band" id="band-5">
+        <div class="btitle">STAGE 7 · Handover & In Use</div>
+        <div class="bsub">as-built, operation, feedback</div>
+        
+        <div class="node" style="border-color:#fbbf24;background:rgba(120,53,15,0.3)">
+          <div class="nid">N043 · 7</div>
+          <div class="ntitle">Aftercare Q&amp;A on O&amp;M data</div>
+          <div class="ndetail">building users&#x27; questions answered from handover pack + maintenance schedules, with citations</div>
+          <div class="nrow"><span class="pill" style="background:#fbbf24">PARTIAL</span>
+            <span class="conf">confidence M</span>
+            <span class="ev">1 evidence item</span></div>
+          <div class="nrow dim">facilities/helpdesk / 2–5 hrs per week</div>
+          <div class="nrow dim">reviewed 2026-10-22</div>
+        </div>
+      </div></div>
+<div class="legend">
+ <span>🟢 <b>NOW</b> — working automations exist today</span><span>🟡 <b>PARTIAL</b> — possible with an expert in the loop</span>
+ <span>🔴 <b>NOT YET</b> — no reliable stack; judgement and liability zones stay red</span><span>⚪ unverified — not reviewed in 90+ days</span></div>
+<footer>© 2026 Stefano Cendron. Link and quote with attribution; no verbatim republishing. Verdicts are dated judgements, not guarantees — challenge one with a reason and it changes. This is the free public view; a weekly "what moved" digest and installable workflow harnesses come in January.</footer>
+</body></html>
