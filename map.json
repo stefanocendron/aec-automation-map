@@ -45,6 +45,7 @@
       "name": "Handover & In Use"
     }
   ],
+  "task_model": "Tasks are universal; stages and disciplines are tags. nodes[].stages = {framework (region): stage code}; nodes[].disciplines = multi-tag. stage/discipline keys are kept for the current single-framework UI.",
   "counts": {
     "NOW": 18,
     "PARTIAL": 21,
@@ -55,6 +56,7 @@
       "id": "N001",
       "title": "Document search & retrieval",
       "detail": "natural-language Q&A over the practice's project files",
+      "stage": "0–7 (all)",
       "band": 0,
       "status": "NOW",
       "verdict": "Now",
@@ -65,10 +67,11 @@
       "role": "all staff",
       "time": "2–4 hrs each per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–7 (all)"
+        "RIBA Plan of Work 2020 (UK)": "0–7 (all)"
       },
       "disciplines": [
         "architecture"
@@ -78,6 +81,7 @@
       "id": "N002",
       "title": "Folder & naming compliance watching",
       "detail": "auto-flag non-compliant files against ISO 19650 conventions",
+      "stage": "0–7 (all)",
       "band": 0,
       "status": "NOW",
       "verdict": "Now",
@@ -88,10 +92,11 @@
       "role": "BIM/info managers",
       "time": "3–5 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–7 (all)"
+        "RIBA Plan of Work 2020 (UK)": "0–7 (all)"
       },
       "disciplines": [
         "architecture"
@@ -101,6 +106,7 @@
       "id": "N003",
       "title": "New project setup",
       "detail": "folder structure, naming rules, templates generated automatically",
+      "stage": "1–2",
       "band": 1,
       "status": "NOW",
       "verdict": "Now",
@@ -111,10 +117,11 @@
       "role": "BIM manager",
       "time": "2–3 hrs per project start",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "1–2"
+        "RIBA Plan of Work 2020 (UK)": "1–2"
       },
       "disciplines": [
         "architecture"
@@ -124,6 +131,7 @@
       "id": "N004",
       "title": "BEP / EIR drafting",
       "detail": "first-draft generation from project parameters + ISO 19650 templates",
+      "stage": "1–2",
       "band": 1,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -134,10 +142,11 @@
       "role": "info managers",
       "time": "4–8 hrs per bid",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "1–2"
+        "RIBA Plan of Work 2020 (UK)": "1–2"
       },
       "disciplines": [
         "architecture"
@@ -147,6 +156,7 @@
       "id": "N005",
       "title": "Overnight IFC/model data validation",
       "detail": "scheduled QA reports on exported data",
+      "stage": "4",
       "band": 3,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -157,10 +167,11 @@
       "role": "BIM coordinators",
       "time": "3–6 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "4"
+        "RIBA Plan of Work 2020 (UK)": "4"
       },
       "disciplines": [
         "architecture"
@@ -170,6 +181,7 @@
       "id": "N006",
       "title": "Drawing register auto-update",
       "detail": "sync register with issued files",
+      "stage": "4",
       "band": 3,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -180,10 +192,11 @@
       "role": "document controllers",
       "time": "2–4 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "4"
+        "RIBA Plan of Work 2020 (UK)": "4"
       },
       "disciplines": [
         "architecture"
@@ -193,6 +206,7 @@
       "id": "N007",
       "title": "Meeting notes → actions",
       "detail": "summarise, extract actions, owners, deadlines, file to project",
+      "stage": "0–7 (all)",
       "band": 0,
       "status": "NOW",
       "verdict": "Now",
@@ -203,10 +217,11 @@
       "role": "all staff",
       "time": "1–3 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–7 (all)"
+        "RIBA Plan of Work 2020 (UK)": "0–7 (all)"
       },
       "disciplines": [
         "architecture"
@@ -216,6 +231,7 @@
       "id": "N008",
       "title": "Scheduled reporting",
       "detail": "compile weekly/monthly progress + KPI reports automatically",
+      "stage": "5–6",
       "band": 4,
       "status": "NOW",
       "verdict": "Now",
@@ -226,10 +242,11 @@
       "role": "PMs",
       "time": "2–4 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "5–6"
+        "RIBA Plan of Work 2020 (UK)": "5–6"
       },
       "disciplines": [
         "architecture"
@@ -239,6 +256,7 @@
       "id": "N009",
       "title": "Deadline & deliverable reminders",
       "detail": "proactive alerts across the team",
+      "stage": "0–7 (all)",
       "band": 0,
       "status": "NOW",
       "verdict": "Now",
@@ -249,10 +267,11 @@
       "role": "PMs",
       "time": "1–2 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–7 (all)"
+        "RIBA Plan of Work 2020 (UK)": "0–7 (all)"
       },
       "disciplines": [
         "architecture"
@@ -262,6 +281,7 @@
       "id": "N010",
       "title": "Submittal/RFI triage",
       "detail": "classify, route, draft first-pass responses",
+      "stage": "4–5",
       "band": 3,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -272,10 +292,11 @@
       "role": "architects",
       "time": "3–6 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "4–5"
+        "RIBA Plan of Work 2020 (UK)": "4–5"
       },
       "disciplines": [
         "architecture"
@@ -285,6 +306,7 @@
       "id": "N011",
       "title": "Design authoring",
       "detail": "live Revit/CAD model creation and editing by agents",
+      "stage": "3–4",
       "band": 2,
       "status": "NOT_YET",
       "verdict": "Not yet",
@@ -295,10 +317,11 @@
       "role": "architects",
       "time": "major",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "3–4"
+        "RIBA Plan of Work 2020 (UK)": "3–4"
       },
       "disciplines": [
         "architecture"
@@ -308,6 +331,7 @@
       "id": "N012",
       "title": "Design judgement & coordination decisions",
       "detail": "signing off clash resolution, design choices",
+      "stage": "3–5",
       "band": 2,
       "status": "NOT_YET",
       "verdict": "Not yet",
@@ -318,10 +342,11 @@
       "role": "lead architects",
       "time": "major",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "3–5"
+        "RIBA Plan of Work 2020 (UK)": "3–5"
       },
       "disciplines": [
         "architecture"
@@ -331,6 +356,7 @@
       "id": "N013",
       "title": "Planning submission assembly",
       "detail": "pull together documents/drawings for authorities",
+      "stage": "3",
       "band": 2,
       "status": "NOT_YET",
       "verdict": "Not yet",
@@ -341,10 +367,11 @@
       "role": "architects",
       "time": "4–8 hrs per submission",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "3"
+        "RIBA Plan of Work 2020 (UK)": "3"
       },
       "disciplines": [
         "architecture"
@@ -354,6 +381,7 @@
       "id": "N014",
       "title": "As-built verification",
       "detail": "compare field reality vs model/records",
+      "stage": "6–7",
       "band": 4,
       "status": "NOT_YET",
       "verdict": "Not yet",
@@ -364,10 +392,11 @@
       "role": "contractors",
       "time": "major",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "6–7"
+        "RIBA Plan of Work 2020 (UK)": "6–7"
       },
       "disciplines": [
         "architecture"
@@ -377,6 +406,7 @@
       "id": "N015",
       "title": "Email triage & routing",
       "detail": "classify inbound project emails, extract actions/owners, route to project, draft low-stakes replies",
+      "stage": "0–7 (all)",
       "band": 0,
       "status": "NOW",
       "verdict": "Now",
@@ -387,10 +417,11 @@
       "role": "all staff",
       "time": "2–5 hrs each per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–7 (all)"
+        "RIBA Plan of Work 2020 (UK)": "0–7 (all)"
       },
       "disciplines": [
         "architecture"
@@ -400,6 +431,7 @@
       "id": "N016",
       "title": "Internal standards & QA-manual Q&A",
       "detail": "natural-language answers grounded in the practice's own QA manual/standards library",
+      "stage": "0–7 (all)",
       "band": 0,
       "status": "NOW",
       "verdict": "Now",
@@ -410,10 +442,11 @@
       "role": "all staff",
       "time": "1–2 hrs each per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–7 (all)"
+        "RIBA Plan of Work 2020 (UK)": "0–7 (all)"
       },
       "disciplines": [
         "architecture"
@@ -423,6 +456,7 @@
       "id": "N017",
       "title": "Timesheet prefill & QA",
       "detail": "draft the week's timesheets from calendar + project activity; flag gaps before approval",
+      "stage": "0–7 (all)",
       "band": 0,
       "status": "NOW",
       "verdict": "Now",
@@ -433,10 +467,11 @@
       "role": "all staff / 1–2 hrs each per week; directors chasing",
       "time": "2–3 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–7 (all)"
+        "RIBA Plan of Work 2020 (UK)": "0–7 (all)"
       },
       "disciplines": [
         "architecture"
@@ -446,6 +481,7 @@
       "id": "N018",
       "title": "Fee proposal / PQQ first draft",
       "detail": "assemble fee proposals and pre-qualification responses from past project data, CVs, boilerplate",
+      "stage": "0–2",
       "band": 1,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -456,10 +492,11 @@
       "role": "directors",
       "time": "4–8 hrs per bid",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–2"
+        "RIBA Plan of Work 2020 (UK)": "0–2"
       },
       "disciplines": [
         "architecture"
@@ -469,6 +506,7 @@
       "id": "N019",
       "title": "Stage-gate lessons-learned capture",
       "detail": "post-stage interviews + correspondence → structured lessons-learned entries in the practice KB",
+      "stage": "0–7 (all)",
       "band": 0,
       "status": "NOW",
       "verdict": "Now",
@@ -479,10 +517,11 @@
       "role": "associates/directors",
       "time": "2–3 hrs per stage gate",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–7 (all)"
+        "RIBA Plan of Work 2020 (UK)": "0–7 (all)"
       },
       "disciplines": [
         "architecture"
@@ -492,6 +531,7 @@
       "id": "N020",
       "title": "CPD & training records",
       "detail": "track CPD hours vs ARB/RIBA requirements, summarise attended events into records, flag gaps",
+      "stage": "0–7 (all)",
       "band": 0,
       "status": "NOW",
       "verdict": "Now",
@@ -502,10 +542,11 @@
       "role": "practice managers",
       "time": "1–3 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–7 (all)"
+        "RIBA Plan of Work 2020 (UK)": "0–7 (all)"
       },
       "disciplines": [
         "architecture"
@@ -515,6 +556,7 @@
       "id": "N021",
       "title": "Site research pack",
       "detail": "planning history, LPA constraints, flood zone, conservation/TPO, transport and title compiled into a standard pack with sources",
+      "stage": "0–2",
       "band": 1,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -525,10 +567,11 @@
       "role": "architects",
       "time": "4–8 hrs per site",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–2"
+        "RIBA Plan of Work 2020 (UK)": "0–2"
       },
       "disciplines": [
         "architecture"
@@ -538,6 +581,7 @@
       "id": "N022",
       "title": "Planning policy digest",
       "detail": "local plan + NPPF + relevant SPDs summarised into a per-project constraint sheet, quote-grounded",
+      "stage": "0–2",
       "band": 1,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -548,10 +592,11 @@
       "role": "architects",
       "time": "3–6 hrs per project",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–2"
+        "RIBA Plan of Work 2020 (UK)": "0–2"
       },
       "disciplines": [
         "architecture"
@@ -561,6 +606,7 @@
       "id": "N023",
       "title": "Brief interrogation & gap detection",
       "detail": "transcribe client interviews → structured brief; contradictions and gaps flagged as questions back to the client",
+      "stage": "0–2",
       "band": 1,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -571,10 +617,11 @@
       "role": "architects",
       "time": "3–6 hrs per brief",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–2"
+        "RIBA Plan of Work 2020 (UK)": "0–2"
       },
       "disciplines": [
         "architecture"
@@ -584,6 +631,7 @@
       "id": "N024",
       "title": "Precedent & benchmark research",
       "detail": "find comparable projects (typology/scale/budget), summarise into precedent cards",
+      "stage": "0–2",
       "band": 1,
       "status": "NOW",
       "verdict": "Now",
@@ -594,10 +642,11 @@
       "role": "architects",
       "time": "3–5 hrs per concept start",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–2"
+        "RIBA Plan of Work 2020 (UK)": "0–2"
       },
       "disciplines": [
         "architecture"
@@ -607,6 +656,7 @@
       "id": "N025",
       "title": "Feasibility massing & yield studies",
       "detail": "early-stage massing/yield options generated against planning constraints",
+      "stage": "0–2",
       "band": 1,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -617,10 +667,11 @@
       "role": "architects",
       "time": "1–2 weeks per feasibility",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–2"
+        "RIBA Plan of Work 2020 (UK)": "0–2"
       },
       "disciplines": [
         "architecture"
@@ -630,6 +681,7 @@
       "id": "N026",
       "title": "Risk register seeding",
       "detail": "draft project risk register from lessons-learned KB + project parameters",
+      "stage": "0–2",
       "band": 1,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -640,10 +692,11 @@
       "role": "PMs",
       "time": "2–4 hrs per project start",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–2"
+        "RIBA Plan of Work 2020 (UK)": "0–2"
       },
       "disciplines": [
         "architecture"
@@ -653,6 +706,7 @@
       "id": "N027",
       "title": "Client meeting briefs",
       "detail": "one-page dossier per client (history, live issues, open decisions) before each meeting",
+      "stage": "0–7 (all)",
       "band": 0,
       "status": "NOW",
       "verdict": "Now",
@@ -663,10 +717,11 @@
       "role": "directors",
       "time": "1–2 hrs per client meeting",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "0–7 (all)"
+        "RIBA Plan of Work 2020 (UK)": "0–7 (all)"
       },
       "disciplines": [
         "architecture"
@@ -676,6 +731,7 @@
       "id": "N028",
       "title": "Building-regulations first-pass check",
       "detail": "UK building regs (Parts B, L, M…) checked against drawing/model info; likely failures flagged",
+      "stage": "3–4",
       "band": 2,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -686,10 +742,11 @@
       "role": "architects/technologists",
       "time": "4–10 hrs per stage",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "3–4"
+        "RIBA Plan of Work 2020 (UK)": "3–4"
       },
       "disciplines": [
         "architecture"
@@ -699,6 +756,7 @@
       "id": "N029",
       "title": "Design-report drafting",
       "detail": "written design & access statement / design report drafts from decisions and options",
+      "stage": "3",
       "band": 2,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -709,10 +767,11 @@
       "role": "architects",
       "time": "6–12 hrs per submission",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "3"
+        "RIBA Plan of Work 2020 (UK)": "3"
       },
       "disciplines": [
         "architecture"
@@ -722,6 +781,7 @@
       "id": "N030",
       "title": "Area schedule verification",
       "detail": "GIA/NIA schedules checked vs model data + brief targets; variance alerts",
+      "stage": "3–4",
       "band": 2,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -732,10 +792,11 @@
       "role": "architects",
       "time": "2–4 hrs per issue",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "3–4"
+        "RIBA Plan of Work 2020 (UK)": "3–4"
       },
       "disciplines": [
         "architecture"
@@ -745,6 +806,7 @@
       "id": "N031",
       "title": "Design options log & decision trace",
       "detail": "structured audit trail of options considered/rejected with rationale",
+      "stage": "3",
       "band": 2,
       "status": "NOW",
       "verdict": "Now",
@@ -755,10 +817,11 @@
       "role": "lead architects",
       "time": "2–3 hrs per week in concept",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "3"
+        "RIBA Plan of Work 2020 (UK)": "3"
       },
       "disciplines": [
         "architecture"
@@ -768,6 +831,7 @@
       "id": "N032",
       "title": "Specification drafting assist",
       "detail": "NBS-style specification sections drafted from project params + product selections",
+      "stage": "4",
       "band": 3,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -778,10 +842,11 @@
       "role": "architects/technologists",
       "time": "6–12 hrs per project",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "4"
+        "RIBA Plan of Work 2020 (UK)": "4"
       },
       "disciplines": [
         "architecture"
@@ -791,6 +856,7 @@
       "id": "N033",
       "title": "Product substitution research",
       "detail": "spec'd product discontinued/EOL → equivalent candidates with datasheets + compliance notes",
+      "stage": "4",
       "band": 3,
       "status": "NOW",
       "verdict": "Now",
@@ -801,10 +867,11 @@
       "role": "architects/technologists",
       "time": "2–5 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "4"
+        "RIBA Plan of Work 2020 (UK)": "4"
       },
       "disciplines": [
         "architecture"
@@ -814,6 +881,7 @@
       "id": "N034",
       "title": "Detail library search",
       "detail": "natural-language search over the practice's own detail library + precedent detailing",
+      "stage": "4",
       "band": 3,
       "status": "NOW",
       "verdict": "Now",
@@ -824,10 +892,11 @@
       "role": "technologists",
       "time": "2–4 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "4"
+        "RIBA Plan of Work 2020 (UK)": "4"
       },
       "disciplines": [
         "architecture"
@@ -837,6 +906,7 @@
       "id": "N035",
       "title": "Schedule extraction (doors/windows)",
       "detail": "generate and reconcile element schedules from model exports",
+      "stage": "4",
       "band": 3,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -847,10 +917,11 @@
       "role": "technologists",
       "time": "3–6 hrs per stage",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "4"
+        "RIBA Plan of Work 2020 (UK)": "4"
       },
       "disciplines": [
         "architecture"
@@ -860,6 +931,7 @@
       "id": "N036",
       "title": "Drawing QA before issue",
       "detail": "title blocks, numbering, layer/annotation standards checked pre-issue",
+      "stage": "4",
       "band": 3,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -870,10 +942,11 @@
       "role": "info managers",
       "time": "2–4 hrs per issue",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "4"
+        "RIBA Plan of Work 2020 (UK)": "4"
       },
       "disciplines": [
         "architecture"
@@ -883,6 +956,7 @@
       "id": "N037",
       "title": "Coordination meeting packs",
       "detail": "agenda + model status + open clashes compiled automatically for coordination meetings",
+      "stage": "4",
       "band": 3,
       "status": "NOW",
       "verdict": "Now",
@@ -893,10 +967,11 @@
       "role": "BIM coordinators",
       "time": "2–4 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "4"
+        "RIBA Plan of Work 2020 (UK)": "4"
       },
       "disciplines": [
         "architecture"
@@ -906,6 +981,7 @@
       "id": "N038",
       "title": "Site visit report drafting",
       "detail": "photos + voice notes from site visits → structured visit report draft + photo log",
+      "stage": "5",
       "band": 4,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -916,10 +992,11 @@
       "role": "architects/contract admins",
       "time": "3–6 hrs per visit",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "5"
+        "RIBA Plan of Work 2020 (UK)": "5"
       },
       "disciplines": [
         "architecture"
@@ -929,6 +1006,7 @@
       "id": "N039",
       "title": "Design-change log maintenance",
       "detail": "change requests, impact notes and status assembled from emails/minutes into one log",
+      "stage": "5",
       "band": 4,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -939,10 +1017,11 @@
       "role": "PMs",
       "time": "2–4 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "5"
+        "RIBA Plan of Work 2020 (UK)": "5"
       },
       "disciplines": [
         "architecture"
@@ -952,6 +1031,7 @@
       "id": "N040",
       "title": "Tender document analysis",
       "detail": "obligations, returnables and deadlines extracted from tender packs into a matrix",
+      "stage": "4–5",
       "band": 3,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -962,10 +1042,11 @@
       "role": "PMs/directors",
       "time": "4–8 hrs per tender",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "4–5"
+        "RIBA Plan of Work 2020 (UK)": "4–5"
       },
       "disciplines": [
         "architecture"
@@ -975,6 +1056,7 @@
       "id": "N041",
       "title": "Handover O&M assembly",
       "detail": "collate O&M docs, certificates, warranties into a structured handover pack",
+      "stage": "6",
       "band": 4,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -985,10 +1067,11 @@
       "role": "info managers",
       "time": "8–20 hrs per handover",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "6"
+        "RIBA Plan of Work 2020 (UK)": "6"
       },
       "disciplines": [
         "architecture"
@@ -998,6 +1081,7 @@
       "id": "N042",
       "title": "Site-condition photo QA",
       "detail": "compare site photos vs drawings/model for installed-vs-drawn discrepancies",
+      "stage": "5",
       "band": 4,
       "status": "NOT_YET",
       "verdict": "Not yet",
@@ -1008,10 +1092,11 @@
       "role": "contract admins",
       "time": "major",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "5"
+        "RIBA Plan of Work 2020 (UK)": "5"
       },
       "disciplines": [
         "architecture"
@@ -1021,6 +1106,7 @@
       "id": "N043",
       "title": "Aftercare Q&A on O&M data",
       "detail": "building users' questions answered from handover pack + maintenance schedules, with citations",
+      "stage": "7",
       "band": 5,
       "status": "PARTIAL",
       "verdict": "Partial",
@@ -1031,10 +1117,11 @@
       "role": "facilities/helpdesk",
       "time": "2–5 hrs per week",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "7"
+        "RIBA Plan of Work 2020 (UK)": "7"
       },
       "disciplines": [
         "architecture"
@@ -1044,6 +1131,7 @@
       "id": "N044",
       "title": "Case-study & POE drafting",
       "detail": "completed-project case studies + post-occupancy data digested for marketing and learning",
+      "stage": "6–7",
       "band": 4,
       "status": "NOW",
       "verdict": "Now",
@@ -1054,15 +1142,15 @@
       "role": "marketing/associates",
       "time": "3–6 hrs per case study",
       "reviewed": "2026-10-22",
+      "discipline": "architecture",
       "framework": "RIBA Plan of Work 2020",
       "region": "UK",
       "stages": {
-        "RIBA 2020 (UK)": "6–7"
+        "RIBA Plan of Work 2020 (UK)": "6–7"
       },
       "disciplines": [
         "architecture"
       ]
     }
-  ],
-  "task_model": "Tasks are universal; stages/disciplines are tags. stage = {framework: stage code}. disciplines = multi-tag."
+  ]
 }
