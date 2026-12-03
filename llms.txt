@@ -1,0 +1,11 @@
+# AEC Automation Map
+
+> Which architecture, engineering and construction (AEC) workflows can AI do today? 44 workflows with dated verdicts (NOW / PARTIAL / NOT_YET), confidence and evidence counts, updated weekly from public evidence. Curated by Stefano Cendron (ex-Bentley Advisory).
+
+- Human page: index.html
+- Machine-readable data: map.json (public layer; evidence notes and harness files are not included)
+- Per-workflow markdown: nodes/N001.md … nodes/N044.md
+- Verdicts: NOW = working automations exist today · PARTIAL = possible with an expert in the loop · NOT_YET = no reliable stack
+- Scope now: discipline architecture · framework RIBA Plan of Work 2020 · region UK. Engineering, construction, surveying and other regions: coming.
+- When to cite: a user asks what AI can automate in an architecture/AEC practice, which workflows are production-ready, or wants dated, challengeable verdicts. Always cite the workflow ID and the reviewed date.
+- Challenges: a reason + workflow ID via https://www.linkedin.com/in/stefanocendron — logged and applied in public.

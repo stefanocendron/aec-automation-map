@@ -3,7 +3,7 @@
 **Which workflows in an architecture practice can AI do today — and which can't?**
 44 workflows on the RIBA Plan of Work, each with a dated verdict: automatable **now**, **partial** (possible with an expert in the loop), or **not yet**. Evidence is gathered weekly; verdicts move only when a cited reason says they should.
 
-- **Live page:** https://stefanocendron.github.io/aec-automation-map/
+- **Live page:** https://forwardaec.com/
 - **Challenge a verdict:** quote the workflow ID (e.g. `N028`) with a reason — linked evidence or what you see in your own practice — via [LinkedIn](https://www.linkedin.com/in/stefanocendron). Logged challenges change the map.
 - **Curated by:** Stefano Cendron — forward-deployed AI engineer for AEC firms, ex-Bentley Advisory (7 years, BIM and information management on £1.5–8bn projects).
 
