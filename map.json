@@ -1,6 +1,6 @@
 {
   "name": "AEC Automation Map",
-  "version": "0.3",
+  "version": "0.3.2",
   "as_of": "2026-12-03",
   "description": "Which AEC workflows AI can do today: dated verdicts (NOW / PARTIAL / NOT_YET) per workflow, with confidence and evidence counts. Public layer — evidence notes and harness files are not included.",
   "verdicts": {
