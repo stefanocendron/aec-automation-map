@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What good looks like — the setup in plain words</title>
+<meta name="description" content="What a working AI setup looks like in a practice: context and infrastructure, how it grows from one workflow, one worked example, and the judgements that stay with you.">
+<style>
+:root{--bg:#fafaf9;--panel:#fff;--ink:#1c1917;--mute:#57534e;--line:#e7e5e4;--now:#15803d;--now-bg:#dcfce7;--part:#b45309;--part-bg:#fef3c7;--not:#b91c1c;--not-bg:#fee2e2;--accent:#0f766e;--soft:#f5f5f4;--accent-bg:#f0fdfa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--accent)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.brand{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.crumbs{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.crumbs a{color:var(--mute);text-decoration:none}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs b{color:var(--ink);font-weight:600}
+main>:not(.wide),.sec>:not(.wide){max-width:760px}
+h1{font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.lede{font-size:17px;line-height:1.5;color:var(--mute);margin:0 0 16px}
+main p{margin:0 0 16px;font-size:16px;line-height:1.6}
+main ul,main ol{margin:0 0 16px;padding-left:22px}
+main li{font-size:16px;line-height:1.6;margin:0 0 12px}
+b{font-weight:600}
+.sec{margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.sec.first{margin-top:30px;padding-top:0;border-top:0}
+h2{font-size:22px;line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}
+h2 .n{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.06em;margin-right:8px}
+h3{font-size:16px;line-height:1.3;margin:0 0 6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.panel h3{font-size:17px}
+.panel p{margin:0}
+.panel .after{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--mute)}
+figure{margin:0 0 14px}
+figcaption{font-size:13px;line-height:1.5;color:var(--mute);margin-top:8px}
+.fig{width:100%;height:auto;display:block}
+.fig-t{display:none;max-width:470px;margin:0 auto}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin:0 0 6px}
+.legend dt{font-size:15px;font-weight:600}
+.legend dd{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+.grow li b{display:block;font-size:16.5px;margin-bottom:2px}
+.worked{display:grid;gap:12px;margin:0 0 16px}
+.slot{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:14px 16px}
+.slot .lab{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:8px}
+.slot p{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.7;color:var(--part);background:var(--part-bg);border-radius:4px;padding:2px 6px;display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ask{margin-top:40px;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.ask .last{margin:8px 0 0}
+.ask .last a{font-size:22px;line-height:1.3;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-wrap:balance}
+.nw{white-space:nowrap}
+.ask .last a:hover{text-decoration:underline}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:var(--mute)}
+@media (max-width:959px){.fig-w{display:none}.fig-t{display:block}}
+@media (max-width:720px){h1{font-size:24px}.wrap{padding:16px 14px 40px}.two,.legend{grid-template-columns:1fr}.crumbs{gap:10px}.ask{padding:16px 16px}.ask .last a{font-size:1.125rem}}
+svg .box{fill:var(--panel);stroke:var(--line)}
+svg .chip{fill:var(--soft);stroke:var(--line)}
+svg .brain{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+svg .node{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+svg .band{fill:var(--soft);stroke:var(--line)}
+svg .flow{fill:none;stroke:var(--mute);stroke-width:1.5}
+svg .flow-a{fill:none;stroke:var(--accent);stroke-width:1.5}
+svg .ai{fill:var(--accent)}
+svg .bubble{fill:var(--panel);stroke:#78716c;stroke-linejoin:round;stroke-width:1.5}
+svg .bt{font-size:13px;font-weight:600;fill:var(--ink)}
+svg .who{fill:var(--ink)}
+svg .doc{fill:#fff;stroke:var(--line)}
+svg .docline{fill:none;stroke:#d6d3d1;stroke-width:1.2}
+svg .cap{font-size:12px;font-weight:700;letter-spacing:.07em;fill:var(--mute)}
+svg .capn{font-size:13px;font-weight:400;letter-spacing:0;fill:var(--mute)}
+svg .h{font-size:16px;font-weight:700;fill:var(--ink)}
+svg .t{font-size:14px;fill:var(--ink)}
+svg .tb{font-size:14px;font-weight:700;fill:var(--ink)}
+svg .tb2{font-size:13px;font-weight:700;fill:var(--ink)}
+svg .c{font-size:13px;fill:var(--ink)}
+svg .s{font-size:12px;fill:var(--mute)}
+svg .s2{font-size:13px;fill:var(--mute)}
+svg .i{font-size:13px;font-style:italic;fill:var(--mute)}
+svg .w{font-size:14px;font-weight:700;fill:#fff}
+</style></head><body><div class="wrap">
+<header><div class="brand">Avenire AEC</div><nav class="crumbs" aria-label="Pages"><a href="index.html">Map</a><a href="how-the-map-works.html">How the map works</a><b aria-current="page">What good looks like</b><a href="assessment.html">Where do you stand</a></nav></header>
+<main>
+<h1>What good looks like</h1>
+<p class="lede">The setup around AI, in plain words: two things, grown one workflow at a time. Written for the person who decides, not the one who builds.</p>
+
+<section class="sec first wide" id="two">
+<h2><span class="n">1</span>The setup is two things</h2>
+<p>So what is the setup? Two things: context, and infrastructure.</p>
+<div class="two wide">
+<div class="panel"><h3>Context</h3><p>Context is what the AI needs to know about your business to answer your questions and do your tasks. Not everything: what matters for a task, a department. Written by an AI, so the same AI can retrieve it and read it when needed. You say what goes in — at the end of a session, <span class="nw">'record this'</span> — not everything, not nothing.</p><p class="after">Not a chat you fill in every morning: a second brain for the whole practice that keeps it.</p></div>
+<div class="panel"><h3>Infrastructure</h3><p>Infrastructure is what makes it run: the agent that reads the context, the schedules, the checks that catch what's wrong, the permissions — so things happen on their own, inside limits, and you can see what happened.</p><p class="after">It does the information work: the finding, comparing, drafting, checking.</p></div>
+</div>
+<p>Without it, the chat starts from zero every morning. You give it your project, your standards, what you decided last week — and sometimes that takes longer than the work itself.</p>
+</section>
+
+<section class="sec wide" id="anatomy">
+<h2><span class="n">2</span>What it looks like</h2>
+<p>It is practice-scale: several departments feed one shared brain — it is not one person's notes. An AI writes the pages; you say what goes in. The agent reads what it needs and runs the workflows on rails.</p>
+<figure class="wide">
+<svg class="fig fig-w" viewBox="0 0 1080 512" role="img" aria-labelledby="ftw">
+<title id="ftw">Diagram: documents from three departments feed a second brain for the practice; the agent reads that brain and runs workflows; the rails run underneath.</title>
+<defs>
+<marker id="mw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57534e"/></marker>
+<marker id="mwa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+</defs>
+<text class="cap" x="10" y="30">SOURCES · YOUR DOCUMENTS</text>
+<rect id="L1" class="box" x="10" y="46" width="260" height="78" rx="10"/>
+<text class="tb" x="22" y="70" data-in="L1">Design teams</text>
+<rect id="c11" class="chip" x="22" y="84" width="72" height="24" rx="12"/><text class="c" x="58" y="100" text-anchor="middle" data-in="c11">projects</text>
+<rect id="c12" class="chip" x="102" y="84" width="80" height="24" rx="12"/><text class="c" x="142" y="100" text-anchor="middle" data-in="c12">decisions</text>
+<rect id="L2" class="box" x="10" y="136" width="260" height="78" rx="10"/>
+<text class="tb" x="22" y="160" data-in="L2">Technical teams</text>
+<rect id="c21" class="chip" x="22" y="174" width="86" height="24" rx="12"/><text class="c" x="65" y="190" text-anchor="middle" data-in="c21">standards</text>
+<rect id="c22" class="chip" x="102" y="174" width="80" height="24" rx="12"/><text class="c" x="142" y="190" text-anchor="middle" data-in="c22">decisions</text>
+<rect id="L3" class="box" x="10" y="226" width="260" height="78" rx="10"/>
+<text class="tb" x="22" y="250" data-in="L3">Practice office</text>
+<rect id="c31" class="chip" x="22" y="264" width="126" height="24" rx="12"/><text class="c" x="85" y="280" text-anchor="middle" data-in="c31">ways of working</text>
+<rect id="c32" class="chip" x="156" y="264" width="86" height="24" rx="12"/><text class="c" x="199" y="280" text-anchor="middle" data-in="c32">standards</text>
+<text class="i" x="10" y="332">in folders, in people's heads</text>
+<path class="flow" d="M270 85C310 85 300 150 338 150" marker-end="url(#mw)"/>
+<path class="flow" d="M270 175C305 175 305 185 338 185" marker-end="url(#mw)"/>
+<path class="flow" d="M270 265C310 265 300 220 338 220" marker-end="url(#mw)"/>
+<rect id="BW" class="brain" x="340" y="40" width="360" height="300" rx="12"/>
+<text class="h" x="356" y="68" data-in="BW">Second brain for the practice</text>
+<text class="s" x="356" y="88" data-in="BW">one shared brain for the whole practice</text>
+<rect id="p1" class="box" x="356" y="104" width="180" height="40" rx="6"/><rect class="doc" x="366" y="115" width="13" height="17" rx="2"/><path class="docline" d="M369 121h7M369 126h7"/><text class="t" x="390" y="129" data-in="p1">Projects</text>
+<rect id="p2" class="box" x="356" y="152" width="180" height="40" rx="6"/><rect class="doc" x="366" y="163" width="13" height="17" rx="2"/><path class="docline" d="M369 169h7M369 174h7"/><text class="t" x="390" y="177" data-in="p2">Standards</text>
+<rect id="p3" class="box" x="356" y="200" width="180" height="40" rx="6"/><rect class="doc" x="366" y="211" width="13" height="17" rx="2"/><path class="docline" d="M369 217h7M369 222h7"/><text class="t" x="390" y="225" data-in="p3">Decisions</text>
+<rect id="p4" class="box" x="356" y="248" width="180" height="40" rx="6"/><rect class="doc" x="366" y="259" width="13" height="17" rx="2"/><path class="docline" d="M369 265h7M369 270h7"/><text class="t" x="390" y="273" data-in="p4">Ways of working</text>
+<circle class="ai" cx="616" cy="124" r="22"/><text class="w" x="616" y="129" text-anchor="middle">AI</text>
+<path class="flow-a" d="M592 124H540" marker-end="url(#mwa)"/>
+<text class="t" x="548" y="160" data-in="BW">writes the pages:</text>
+<text class="s" x="548" y="177" data-in="BW">the important parts</text>
+<text class="s" x="548" y="194" data-in="BW">of a session</text>
+<path id="bb" class="bubble" d="M565 204H661A17 17 0 0 1 661 238H631L614 260L597 238H565A17 17 0 0 1 565 204Z"/><text class="bt" x="613" y="225" text-anchor="middle" data-in="bb">"record this"</text>
+<circle class="who" cx="616" cy="263" r="7"/><path class="who" d="M603 289c0-11 6-16 13-16s13 5 13 16z"/>
+<text class="t" x="548" y="307" data-in="BW">you say what</text>
+<text class="s" x="548" y="324" data-in="BW">goes in</text>
+<text class="i" x="340" y="366">Not a chat you fill in every morning.</text>
+<path class="flow" d="M700 80H766" marker-end="url(#mw)"/>
+<rect id="AG" class="node" x="770" y="40" width="300" height="84" rx="12"/>
+<text class="h" x="786" y="68" data-in="AG">The agent</text>
+<text class="s2" x="786" y="90" data-in="AG">the same AI — it reads the context</text>
+<text class="s2" x="786" y="110" data-in="AG">when a workflow needs it.</text>
+<path class="flow" d="M920 124V158" marker-end="url(#mw)"/>
+<text class="cap" x="770" y="182">WORKFLOWS</text>
+<text class="s" x="770" y="200">finding · comparing · drafting · checking</text>
+<rect id="w1" class="box" x="770" y="212" width="300" height="46" rx="8"/><text class="t" x="920" y="240" text-anchor="middle" data-in="w1">The weekly report</text>
+<rect id="w2" class="box" x="770" y="264" width="300" height="46" rx="8"/><text class="t" x="920" y="292" text-anchor="middle" data-in="w2">The drawing check</text>
+<rect id="w3" class="box" x="770" y="316" width="300" height="58" rx="8"/><text class="t" x="920" y="340" text-anchor="middle" data-in="w3">The standards nobody<tspan x="920" y="358">has time to read</tspan></text>
+<path class="flow" d="M920 374V414" marker-end="url(#mw)"/>
+<text class="s" x="938" y="400">runs on</text>
+<rect id="RB" class="band" x="10" y="418" width="1060" height="86" rx="12"/>
+<text x="26" y="438" data-in="RB"><tspan class="cap">THE RAILS</tspan><tspan class="capn"> · what makes it run</tspan></text>
+<rect id="r1" class="box" x="26" y="452" width="250" height="42" rx="8"/><text class="tb2" x="151" y="469" text-anchor="middle" data-in="r1">Schedules</text><text class="s" x="151" y="485" text-anchor="middle" data-in="r1">when it runs</text>
+<rect id="r2" class="box" x="284" y="452" width="250" height="42" rx="8"/><text class="tb2" x="409" y="469" text-anchor="middle" data-in="r2">Checks</text><text class="s" x="409" y="485" text-anchor="middle" data-in="r2">catch what's wrong</text>
+<rect id="r3" class="box" x="542" y="452" width="250" height="42" rx="8"/><text class="tb2" x="667" y="469" text-anchor="middle" data-in="r3">Permissions</text><text class="s" x="667" y="485" text-anchor="middle" data-in="r3">inside limits</text>
+<rect id="r4" class="box" x="800" y="452" width="250" height="42" rx="8"/><text class="tb2" x="925" y="469" text-anchor="middle" data-in="r4">Record</text><text class="s" x="925" y="485" text-anchor="middle" data-in="r4">see what happened</text>
+</svg>
+<svg class="fig fig-t" viewBox="0 0 400 1020" role="img" aria-labelledby="ftt">
+<title id="ftt">Diagram, stacked: documents from three departments feed a second brain for the practice; the agent reads that brain and runs workflows; the rails run underneath.</title>
+<defs>
+<marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57534e"/></marker>
+<marker id="mta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+</defs>
+<text class="cap" x="10" y="24">SOURCES · YOUR DOCUMENTS</text>
+<rect id="T1" class="box" x="10" y="36" width="380" height="46" rx="10"/>
+<text class="tb" x="22" y="65" data-in="T1">Design teams</text>
+<rect id="d11" class="chip" x="222" y="47" width="70" height="24" rx="12"/><text class="c" x="257" y="63" text-anchor="middle" data-in="d11">projects</text>
+<rect id="d12" class="chip" x="300" y="47" width="78" height="24" rx="12"/><text class="c" x="339" y="63" text-anchor="middle" data-in="d12">decisions</text>
+<rect id="T2" class="box" x="10" y="90" width="380" height="46" rx="10"/>
+<text class="tb" x="22" y="119" data-in="T2">Technical teams</text>
+<rect id="d21" class="chip" x="208" y="101" width="84" height="24" rx="12"/><text class="c" x="250" y="117" text-anchor="middle" data-in="d21">standards</text>
+<rect id="d22" class="chip" x="300" y="101" width="78" height="24" rx="12"/><text class="c" x="339" y="117" text-anchor="middle" data-in="d22">decisions</text>
+<rect id="T3" class="box" x="10" y="142" width="380" height="46" rx="10"/>
+<text class="tb" x="22" y="171" data-in="T3">Practice office</text>
+<rect id="d31" class="chip" x="168" y="153" width="122" height="24" rx="12"/><text class="c" x="229" y="169" text-anchor="middle" data-in="d31">ways of working</text>
+<rect id="d32" class="chip" x="296" y="153" width="82" height="24" rx="12"/><text class="c" x="337" y="169" text-anchor="middle" data-in="d32">standards</text>
+<text class="i" x="10" y="212">in folders, in people's heads</text>
+<path class="flow" d="M200 222V242" marker-end="url(#mt)"/>
+<rect id="BT" class="brain" x="10" y="246" width="380" height="272" rx="12"/>
+<text class="h" x="26" y="274" data-in="BT">Second brain for the practice</text>
+<text class="s" x="26" y="292" data-in="BT">one shared brain for the whole practice</text>
+<rect id="q1" class="box" x="26" y="300" width="206" height="34" rx="6"/><rect class="doc" x="36" y="308" width="12" height="17" rx="2"/><path class="docline" d="M38.5 314.5h6.5m-6.5 5h6.5"/><text class="t" x="56" y="322" data-in="q1">Projects</text>
+<rect id="q2" class="box" x="26" y="340" width="206" height="34" rx="6"/><rect class="doc" x="36" y="348" width="12" height="17" rx="2"/><path class="docline" d="M38.5 354.5h6.5m-6.5 5h6.5"/><text class="t" x="56" y="362" data-in="q2">Standards</text>
+<rect id="q3" class="box" x="26" y="380" width="206" height="34" rx="6"/><rect class="doc" x="36" y="388" width="12" height="17" rx="2"/><path class="docline" d="M38.5 394.5h6.5m-6.5 5h6.5"/><text class="t" x="56" y="402" data-in="q3">Decisions</text>
+<rect id="q4" class="box" x="26" y="420" width="206" height="34" rx="6"/><rect class="doc" x="36" y="428" width="12" height="17" rx="2"/><path class="docline" d="M38.5 434.5h6.5m-6.5 5h6.5"/><text class="t" x="56" y="438" data-in="q4">Ways of working</text>
+<circle class="ai" cx="318" cy="317" r="19"/><text class="w" x="318" y="322" text-anchor="middle">AI</text>
+<path class="flow-a" d="M299 317H240" marker-end="url(#mta)"/>
+<path id="bts" class="bubble" d="M265 392H359A13 13 0 0 1 359 418H328L312 431L296 418H265A13 13 0 0 1 265 392Z"/><text class="bt" x="312" y="409" text-anchor="middle" data-in="bts">"record this"</text>
+<circle class="who" cx="318" cy="432" r="6.5"/><path class="who" d="M306 456c0-10 5.5-15 12-15s12 5 12 15z"/>
+<text class="t" x="26" y="486" data-in="BT">The AI writes the important parts.</text>
+<text class="t" x="26" y="504" data-in="BT">You say what goes in: "record this".</text>
+<path class="flow" d="M200 518V538" marker-end="url(#mt)"/>
+<rect id="AT" class="node" x="10" y="542" width="380" height="70" rx="12"/>
+<text class="h" x="26" y="568" data-in="AT">The agent</text>
+<text class="s2" x="26" y="592" data-in="AT">the same AI — it reads the context</text>
+<path class="flow" d="M200 612V632" marker-end="url(#mt)"/>
+<text class="cap" x="10" y="658">WORKFLOWS</text>
+<text class="s" x="10" y="676">finding · comparing · drafting · checking</text>
+<rect id="v1" class="box" x="10" y="688" width="380" height="42" rx="8"/><text class="t" x="200" y="714" text-anchor="middle" data-in="v1">The weekly report</text>
+<rect id="v2" class="box" x="10" y="738" width="380" height="42" rx="8"/><text class="t" x="200" y="764" text-anchor="middle" data-in="v2">The drawing check</text>
+<rect id="v3" class="box" x="10" y="788" width="380" height="56" rx="8"/><text class="t" x="200" y="812" text-anchor="middle" data-in="v3">The standards nobody<tspan x="200" y="830">has time to read</tspan></text>
+<path class="flow" d="M200 846V864" marker-end="url(#mt)"/>
+<text class="s" x="212" y="859">runs on</text>
+<rect id="RT" class="band" x="10" y="868" width="380" height="150" rx="12"/>
+<text x="26" y="892" data-in="RT"><tspan class="cap">THE RAILS</tspan><tspan class="capn"> · what makes it run</tspan></text>
+<rect id="e1" class="box" x="26" y="902" width="174" height="48" rx="8"/><text class="tb2" x="113" y="922" text-anchor="middle" data-in="e1">Schedules</text><text class="s" x="113" y="938" text-anchor="middle" data-in="e1">when it runs</text>
+<rect id="e2" class="box" x="206" y="902" width="174" height="48" rx="8"/><text class="tb2" x="293" y="922" text-anchor="middle" data-in="e2">Checks</text><text class="s" x="293" y="938" text-anchor="middle" data-in="e2">catch what's wrong</text>
+<rect id="e3" class="box" x="26" y="958" width="174" height="48" rx="8"/><text class="tb2" x="113" y="978" text-anchor="middle" data-in="e3">Permissions</text><text class="s" x="113" y="994" text-anchor="middle" data-in="e3">inside limits</text>
+<rect id="e4" class="box" x="206" y="958" width="174" height="48" rx="8"/><text class="tb2" x="293" y="978" text-anchor="middle" data-in="e4">Record</text><text class="s" x="293" y="994" text-anchor="middle" data-in="e4">see what happened</text>
+</svg>
+<figcaption>The anatomy of the setup: your documents feed a second brain for the practice; the agent reads it and runs the workflows; the rails run underneath.</figcaption>
+</figure>
+<dl class="legend wide">
+<div><dt>Sources</dt><dd>Projects, standards, decisions, ways of working. For most practices this sits in folders, in people's heads, in last week's chat.</dd></div>
+<div><dt>Second brain for the practice</dt><dd>The context, written down once, for every department.</dd></div>
+<div><dt>The agent</dt><dd>The same AI that wrote the context, reading it when a workflow needs it.</dd></div>
+<div><dt>Workflows</dt><dd>The information work: the weekly report, the drawing check, the standards nobody has time to read.</dd></div>
+<div><dt>The rails</dt><dd>Schedules, checks, permissions, record. What makes it run, inside limits, with a record of what happened.</dd></div>
+</dl>
+</section>
+
+<section class="sec wide" id="grows">
+<h2><span class="n">3</span>How it grows</h2>
+<ol class="grow">
+<li><b>Weeks, for the first workflow — with a person checking.</b> You don't need years. You need weeks — to get the first workflow running, with a person checking. Start with the one that hurts most, or pays back fastest, and only where a mistake is cheap to catch.</li>
+<li><b>Then the next.</b> Make the first one hold up: tested on work where you already know the answer, a person signing off where it matters, a record you can check, and a way to stop it. Then add the next.</li>
+<li><b>From one to the rest — by growing, not by switching on.</b> Every week the context gets richer, and what it can read, it can take on. Not everything overnight.</li>
+</ol>
+</section>
+
+<section class="sec wide" id="example">
+<h2><span class="n">4</span>One worked example</h2>
+<p>One workflow, from our own setup: which one, what it took, and what went wrong.</p>
+<p>What is shown here runs in our own setup. It has not yet been deployed in a practice — the first practice to test it gets it built with them.</p>
+<div class="worked wide">
+<div class="slot"><span class="lab">The workflow</span><p>{{HE: which workflow this is}}</p></div>
+<div class="slot"><span class="lab">The effort</span><p>{{HE: effort in person-hours for the first workflow}}</p></div>
+<div class="slot"><span class="lab">What went wrong</span><p>{{HE: the failure story}}</p></div>
+</div>
+<p>The failure is here on purpose. A setup that is used for real work goes wrong sometimes. What matters is that you can see it — and stop it.</p>
+</section>
+
+<section class="sec wide" id="judgements">
+<h2><span class="n">5</span>What the judgements are not</h2>
+<p>The setup does the information work — the finding, comparing, drafting, checking. <b>The judgements and sign-offs stay with you.</b></p>
+<ul>
+<li><b>Design judgement is not delegated.</b> The <a class="nw" href="how-the-map-works.html#verdict">map draws the same line</a>: design judgement and sign-off stay red.</li>
+<li><b>Sign-off is not automated.</b> The setup prepares; a person signs where it matters.</li>
+<li><b>It is not a forecast.</b> This page is a claim about what holds up today, not about what a tool will do next year.</li>
+</ul>
+</section>
+
+<div class="ask"><p>Before any tool, find out where you stand. There's a short assessment — ten minutes. Think of it as a challenge: it asks what your business has in place, not what you think of AI.</p><p class="last"><a href="assessment.html">Find out where your business stands.</a></p></div>
+</main>
+<footer><span>© 2026 Avenire AEC · <a href="https://avenireaec.com/">avenireaec.com</a></span><a href="index.html">Map</a><a href="how-the-map-works.html">How the map works</a><a href="assessment.html">Where do you stand</a></footer>
+</div></body></html>

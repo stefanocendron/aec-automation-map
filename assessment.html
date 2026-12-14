@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where does your business stand? · AEC Automation Map</title>
+<meta name="description" content="A ten-minute check of which repeatable tasks your practice could hand to an AI setup first — and what is missing to do it. Three taps about you, ten questions, three buttons each. At the end: what you are already doing right, what you don't know yet that you should be doing, and what to look at next.">
+<script>document.documentElement.className='js'</script>
+<style>
+:root{--bg:#fafaf9;--panel:#fff;--ink:#1c1917;--mute:#57534e;--line:#e7e5e4;--now:#15803d;--now-bg:#dcfce7;--part:#b45309;--part-bg:#fef3c7;--not:#b91c1c;--not-bg:#fee2e2;--accent:#0f766e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--accent)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.ver{font-size:12px;color:var(--mute)}.ver a{color:var(--mute)}
+h1{font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+h1:focus{outline:none}
+.lede{font-size:16px;color:var(--mute);margin:0 0 20px;max-width:720px}
+.lede-result{display:none}
+.head .lede{margin-bottom:0}
+body[data-phase="result"] .lede-start{display:none}
+body[data-phase="result"] .lede-result{display:block}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px 48px;align-items:start}
+.left{grid-column:1;grid-row:1}
+.side{margin-top:20px}
+.stage{grid-column:2;grid-row:1}
+.result{grid-column:1 / -1;grid-row:2;max-width:780px}
+body[data-phase="result"] header,body[data-phase="result"] footer{max-width:780px}
+.result:focus{outline:none}
+/* on the result the heading steps out of the left column and spans the page, above the three lists */
+body[data-phase="result"] .left{display:contents}
+body[data-phase="result"] .head{grid-column:1 / -1;grid-row:1}
+.two{display:grid;gap:12px}
+.two p{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+.two b{color:var(--ink);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 8px}
+.steps{margin:0 0 16px;padding-left:20px;font-size:15px;line-height:1.5}
+.steps li{margin:0 0 8px}
+.key{display:grid;gap:6px;font-size:14px;color:var(--mute);margin:0 0 20px}
+.key b{color:var(--ink);font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;flex:none}
+.dot.yes{background:var(--now)}.dot.partly{background:var(--part)}.dot.no{background:var(--not)}
+.btn{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:14px 20px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:focus-visible,.ans:focus-visible,.linkbtn:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fine{font-size:13px;line-height:1.5;color:var(--mute);margin:12px 0 0}
+.pick{margin:0 0 16px}
+.plabel{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--mute);margin:0 0 8px}
+.pick.miss .plabel{color:var(--part)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink);display:inline-flex;gap:6px;align-items:center;min-height:40px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.phead{font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:0 0 16px}
+.phead:focus{outline:none}
+.pnote{font-size:14px;color:var(--part);margin:0 0 12px;min-height:1.5em}
+.pnote:empty{display:none}
+.prog{display:flex;align-items:center;gap:14px;margin:0 0 20px}
+.track{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.fill{height:100%;width:10%;background:var(--accent);transition:width .25s ease}
+.pnum{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+h2.q{font-size:24px;line-height:1.25;letter-spacing:-.01em;margin:0 0 10px}
+h2.q:focus{outline:none}
+.hint{font-size:16px;line-height:1.55;color:var(--mute);margin:0 0 22px}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ans{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}
+.ans[aria-pressed="true"].yes{background:var(--now-bg);border-color:var(--now)}
+.ans[aria-pressed="true"].partly{background:var(--part-bg);border-color:var(--part)}
+.ans[aria-pressed="true"].no{background:var(--not-bg);border-color:var(--not)}
+.qfoot{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:16px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.qfoot .fine{margin:0}
+.outline{display:grid;gap:22px}
+.olabel{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--mute);margin:0 0 6px}
+.outline ol{list-style:none;margin:0;padding:0;font-size:14px}
+.outline li{display:flex;gap:10px;align-items:baseline;border-left:2px solid transparent;padding:4px 0 4px 12px;margin-left:-14px;color:#78716c;line-height:1.4}
+.outline li.done{color:var(--ink)}
+.outline li.cur{border-left-color:var(--accent);color:var(--ink);font-weight:600}
+.outline li button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.outline li button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.outline .n{width:14px;flex:none;font-size:12px;font-variant-numeric:tabular-nums}
+.verdict{font-size:17px;line-height:1.55;margin:0 0 16px;max-width:760px}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:34px;line-height:1;margin-bottom:4px}
+.stat span{display:block;font-size:13px;line-height:1.35;color:var(--mute)}
+.stat.now b{color:var(--now)}.stat.part b{color:var(--part)}.stat.not b{color:var(--not)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 14px}
+.panel h2{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 4px}
+.sub{font-size:14px;color:var(--mute);margin:0 0 14px}
+.sub:empty{display:none}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{background:var(--bg);border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:10px 14px}
+.row.now{border-left-color:var(--now)}.row.part{border-left-color:var(--part)}.row.not{border-left-color:var(--not)}
+.say{font-size:15px;line-height:1.5}
+.makes{font-size:14px;line-height:1.5;color:var(--mute);margin-top:4px}
+.makes b{font-weight:600;color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:3px}
+.tag.part{color:var(--part)}.tag.not{color:var(--not)}
+.empty{font-size:15px;line-height:1.55;color:var(--mute);margin:0}
+.next{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.next li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 12px;align-items:baseline;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.next .n{font-size:13px;font-weight:700;color:var(--mute)}
+.next a{font-size:14px;white-space:nowrap}
+.send-lead{font-size:15px;line-height:1.55;margin:0 0 14px}
+.send-lead b{font-weight:600}
+.send .alt{font-size:15px;color:var(--mute);margin:12px 0 0;text-align:center}
+.send .links{display:flex;justify-content:space-between;gap:16px;margin-top:16px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--mute)}
+[hidden]{display:none!important}
+.start-card{display:none}
+.js .start-card{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card.in{animation:in .22s ease-out}
+@media (hover:hover){.ans:hover{border-color:#a8a29e}.btn:hover{background:#292524}.linkbtn:hover{color:var(--ink)}.chip:not(.on):hover{border-color:#a8a29e}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:879px){
+.wrap{padding:18px 16px 40px}
+header{margin-bottom:14px}
+h1{font-size:26px}
+.cols{grid-template-columns:minmax(0,1fr);gap:16px}
+.left,.stage,.head,.side,.result,body[data-phase="result"] .head{grid-column:1;grid-row:auto}
+.side{margin-top:0}
+.head{margin-bottom:4px}
+.two{display:none}
+.outline{display:none}
+body[data-phase="quiz"] h1,body[data-phase="quiz"] .lede,body[data-phase="profile"] h1,body[data-phase="profile"] .lede{display:none}
+.card{padding:20px 16px}
+h2.q{font-size:23px}
+.answers{grid-template-columns:1fr;gap:8px}
+.ans{min-height:56px;font-size:17px;justify-content:flex-start;padding:12px 16px}
+.chip{padding:9px 14px;font-size:14px;min-height:45px}
+.phead{font-size:19px}
+.stat{padding:10px 12px}.stat b{font-size:24px}.stat span{font-size:12px}
+.panel{padding:16px 14px}
+.next li{grid-template-columns:22px minmax(0,1fr)}
+.next a{grid-column:2;justify-self:start;white-space:normal}
+}
+</style>
+</head>
+<body data-phase="start">
+<div class="wrap">
+<header><div class="brand">Avenire AEC</div><div class="ver"><a href="index.html">AEC Automation Map</a></div></header>
+<main>
+<div class="cols">
+  <div class="left">
+  <div class="head">
+    <h1>Where does your business stand?</h1>
+    <p class="lede lede-start">A ten-minute check of which repeatable tasks your practice could hand to an AI setup first — and what is missing to do it.</p>
+    <p class="lede lede-result">Your result, built only from the ten answers you gave — and the three taps about you.</p>
+  </div>
+  <div class="side">
+    <div class="two" id="side-start">
+      <p><b>Context</b> is what the AI needs to know to do a task — kept where a job can read it. Here: whether it is in place for ten tasks a practice repeats every week.</p>
+      <p><b>Infrastructure</b> is what makes it run: the schedules, the checks, the permissions — so things happen on their own, inside limits, and you can see what happened.</p>
+    </div>
+    <div class="outline" id="outline" hidden></div>
+  </div>
+  </div>
+  <div class="stage">
+    <noscript><div class="card"><p class="kicker">This check needs JavaScript</p><p class="fine" style="margin:0">It runs entirely in your browser — nothing is installed, nothing is sent. Turn JavaScript on and reload the page.</p></div></noscript>
+    <div class="card start-card" id="start-card">
+      <p class="kicker">How it works</p>
+      <ol class="steps">
+        <li><b>Three taps about you,</b> then ten questions — each about a task a practice repeats every week, and whether an AI setup could take it. Answer for an ordinary week — not a good one.</li>
+        <li><b>Three lists at the end.</b> What you are already doing right, what you don't know yet that you should be doing, and what to look at next.</li>
+      </ol>
+      <div class="key">
+        <div><i class="dot yes" aria-hidden="true"></i><b>Yes</b> — in place.</div>
+        <div><i class="dot partly" aria-hidden="true"></i><b>Partly</b> — some of it, or some of the time.</div>
+        <div><i class="dot no" aria-hidden="true"></i><b>No</b> — not in place.</div>
+      </div>
+      <button class="btn" id="start-btn" type="button">Start</button>
+      <p class="fine">No sign-in, no cookies, no tracking. Your answers stay on this page until you choose to send them.</p>
+    </div>
+    <div class="card" id="profile-card" hidden>
+      <p class="kicker">Before the ten questions</p>
+      <h2 class="phead" id="profile-h" tabindex="-1">Three taps about you, so the result fits your practice.</h2>
+      <div class="pick" data-p="role"><div class="plabel">Your role</div><div class="chips" id="pick-role"></div></div>
+      <div class="pick" data-p="disc"><div class="plabel">Your discipline</div><div class="chips" id="pick-disc"></div></div>
+      <div class="pick" data-p="size"><div class="plabel">Practice size (people)</div><div class="chips" id="pick-size"></div></div>
+      <p class="pnote" id="pnote" aria-live="polite"></p>
+      <button class="btn" id="profile-btn" type="button">Start the ten questions</button>
+      <p class="fine">No name, no email — three taps, that is all. Nothing is sent.</p>
+      <div class="qfoot"><button class="linkbtn" id="back-profile" type="button">← Back</button></div>
+    </div>
+    <div class="card" id="qcard" hidden>
+      <div class="prog"><div class="track" id="track" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><div class="fill" id="fill"></div></div><div class="pnum" id="pnum">Question 1 of 10</div></div>
+      <p class="kicker" id="qkicker">Context</p>
+      <h2 class="q" id="qtext" tabindex="-1">Question</h2>
+      <p class="hint" id="qhint">Hint</p>
+      <div class="answers">
+        <button class="ans yes" type="button" data-a="yes" aria-pressed="false"><i class="dot yes" aria-hidden="true"></i>Yes</button>
+        <button class="ans partly" type="button" data-a="partly" aria-pressed="false"><i class="dot partly" aria-hidden="true"></i>Partly</button>
+        <button class="ans no" type="button" data-a="no" aria-pressed="false"><i class="dot no" aria-hidden="true"></i>No</button>
+      </div>
+      <div class="qfoot"><span class="fine">Yes: in place · Partly: some of it, or some of the time · No: not in place</span><button class="linkbtn" id="back" type="button">← Back</button></div>
+    </div>
+  </div>
+  <section class="result" id="result-view" hidden tabindex="-1">
+    <p class="verdict" id="verdict"></p>
+    <div class="hero">
+      <div class="stat now"><b id="c-yes">0</b><span>Yes</span><span>in place</span></div>
+      <div class="stat part"><b id="c-partly">0</b><span>Partly</span><span>some of it</span></div>
+      <div class="stat not"><b id="c-no">0</b><span>No</span><span>not in place</span></div>
+    </div>
+    <section class="panel"><h2>What you are already doing right</h2><ul class="rows" id="yes-list"></ul></section>
+    <section class="panel"><h2>What you don't know yet that you should be doing</h2><p class="sub" id="gap-sub"></p><ul class="rows" id="gap-list"></ul></section>
+    <section class="panel"><h2>What to look at next</h2><p class="sub" id="next-sub"></p><ol class="next" id="next-list"></ol></section>
+    <section class="panel"><h2>What would you want next?</h2><p class="sub">One tap. It is sent only if you choose to send this result.</p><div class="chips" id="next-pick"></div></section>
+    <section class="panel send">
+      <p class="send-lead"><b>Want this written up properly for your practice?</b> Send it — you get a personalised reply within a day.</p>
+      <a class="btn" id="send" href="mailto:avenire.aec@gmail.com">Send this result to Avenire AEC</a>
+      <p class="alt">or keep it to yourself — nothing leaves this page</p>
+      <p class="fine">This opens a draft in your mail program. Nothing is sent until you press send there. If nothing opens, write to avenire.aec@gmail.com.</p>
+      <div class="links"><button class="linkbtn" id="change" type="button">← Change an answer</button><button class="linkbtn" id="again" type="button">Start again</button></div>
+    </section>
+  </section>
+</div>
+</main>
+<footer><span>© 2026 Avenire AEC</span><a href="https://avenireaec.com/">avenireaec.com</a><a href="index.html">back to the map</a></footer>
+</div>
+
+<script type="application/json" id="assessment-data">
+{
+  "groups": [
+    {"label": "Context"},
+    {"label": "Infrastructure"}
+  ],
+  "profile": {
+    "roles": [
+      {"v": "principal", "label": "Principal or director", "phrase": "a principal or director"},
+      {"v": "bim", "label": "BIM or digital manager", "phrase": "a BIM or digital manager"},
+      {"v": "architect", "label": "Architect or engineer", "phrase": "an architect or engineer"},
+      {"v": "technician", "label": "Technician", "phrase": "a technician"},
+      {"v": "other", "label": "Other", "phrase": ""}
+    ],
+    "disciplines": [
+      {"v": "architecture", "label": "Architecture", "phrase": "an architectural practice"},
+      {"v": "engineering", "label": "Engineering", "phrase": "an engineering practice"},
+      {"v": "construction", "label": "Construction", "phrase": "a construction business"},
+      {"v": "other", "label": "Other", "phrase": "a practice"}
+    ],
+    "sizes": [
+      {"v": "1-10", "label": "1–10", "phrase": "of 1–10 people"},
+      {"v": "11-50", "label": "11–50", "phrase": "of 11–50 people"},
+      {"v": "51-200", "label": "51–200", "phrase": "of 51–200 people"},
+      {"v": "200+", "label": "200+", "phrase": "of 200 or more people"}
+    ],
+    "next": [
+      {"v": "guide", "label": "A short guide"},
+      {"v": "video", "label": "A longer video"},
+      {"v": "webinar", "label": "A webinar"},
+      {"v": "course", "label": "A course"},
+      {"v": "community", "label": "A community"},
+      {"v": "nothing", "label": "Nothing yet"}
+    ]
+  },
+  "questions":     [
+      {
+        "area": "The weekly report",
+        "group": 0,
+        "q": "Does your weekly report pull from data that sits in one place, in the same shape each week?",
+        "hint": "Not the report itself — the numbers it needs. Could a job find them without asking?",
+        "yes": "The weekly report's data sits in one place, in the same shape each week.",
+        "makes": "a scheduled job that assembles the report every Monday",
+        "partly": "Some of the weekly report's data sits in one place. The rest is chased by hand.",
+        "no": "The weekly report's data is chased by hand every week.",
+        "next": "Put the weekly report's data in one place, in the same shape each week."
+      },
+      {
+        "area": "The planner's comments",
+        "group": 0,
+        "q": "When the planner's comments arrive, are they kept with the scheme they refer to?",
+        "hint": "The letter, the drawings it points at, the reply — together, so a job could draft the point-by-point reply.",
+        "yes": "The planner's comments are kept with the scheme they refer to.",
+        "makes": "a job that drafts the point-by-point reply",
+        "partly": "Some planning correspondence is kept with the scheme; some is in inboxes.",
+        "no": "Planning comments live in inboxes, apart from the scheme.",
+        "next": "Keep the planner's comments with the scheme they refer to."
+      },
+      {
+        "area": "The drawing check",
+        "group": 0,
+        "q": "For a drawing check, is 'what to check' written down as a list?",
+        "hint": "Not the standard's name — the checks themselves, so a job could run them overnight.",
+        "yes": "What to check on a drawing is written down as a list.",
+        "makes": "an overnight job that runs the checks and lists what fails",
+        "partly": "Some checks are written down; the rest are in a checker's head.",
+        "no": "What to check on a drawing lives in a checker's head.",
+        "next": "Write down the checks for one drawing type as a list."
+      },
+      {
+        "area": "The Design and Access Statement",
+        "group": 0,
+        "q": "For a Design and Access Statement, are the brief, the drawings and the standards kept together where a tool can read them?",
+        "hint": "The three inputs the statement needs — in one place, not across three inboxes.",
+        "yes": "The brief, the drawings and the standards for a statement are kept together, readable by a tool.",
+        "makes": "a job that drafts the statement first, for a person to edit",
+        "partly": "Some inputs are together; others are found by asking.",
+        "no": "The inputs for a statement are found by asking, each time.",
+        "next": "Keep the brief, the drawings and the standards for one statement together."
+      },
+      {
+        "area": "Meeting actions",
+        "group": 0,
+        "q": "After a meeting, are the actions written where a job could remind the right people?",
+        "hint": "Who, what, by when — in one place, not in notes nobody reopens.",
+        "yes": "Meeting actions are written where a job could remind the right people.",
+        "makes": "reminders that follow up the actions until they are closed",
+        "partly": "Some actions are written down; reminders depend on a person remembering.",
+        "no": "Meeting actions stay in notes nobody reopens.",
+        "next": "Write meeting actions in one place, with who and by when."
+      },
+      {
+        "area": "The model's data",
+        "group": 0,
+        "q": "Is the data that goes into the model — schedules, room data — in one place, in a known shape?",
+        "hint": "So a job could populate the model instead of someone typing it in.",
+        "yes": "The model's data is in one place, in a known shape.",
+        "makes": "a job that populates the model from the schedule",
+        "partly": "Some of the model's data is in one place; some is typed by hand.",
+        "no": "The model's data is typed in by hand, each time.",
+        "next": "Put the model's data in one place, in one shape."
+      },
+      {
+        "area": "Keeping what mattered",
+        "group": 0,
+        "q": "At the end of a session with an AI, do you keep what mattered — or is it gone by tomorrow?",
+        "hint": "Not the whole chat. The parts worth keeping — a decision, a correction, a standard — written into a context the next session can read.",
+        "yes": "What mattered in a session with an AI is kept, and the next session reads it.",
+        "makes": "a second brain that grows from the work, instead of a chat that starts from zero",
+        "partly": "Some of what mattered is kept. The rest is gone by tomorrow.",
+        "no": "What mattered in a session is gone by tomorrow.",
+        "next": "At the end of a session, say 'record this' for what mattered."
+      },
+      {
+        "area": "On a schedule",
+        "group": 1,
+        "q": "Does anything in the practice run on a schedule without a person starting it?",
+        "hint": "A report, a reminder, a backup — anything that happens on its own.",
+        "yes": "Something in the practice runs on a schedule without a person starting it.",
+        "makes": "scheduled jobs: the task runs every Monday whether anyone remembers or not",
+        "partly": "Something runs on a schedule, but a person still has to keep it going.",
+        "no": "Nothing runs on a schedule without a person starting it.",
+        "next": "Put one small task on a schedule."
+      },
+      {
+        "area": "See it and stop it",
+        "group": 1,
+        "q": "If an agent did something wrong, could you see what it read — and stop it?",
+        "hint": "A record of each run, and a way to switch it off.",
+        "yes": "You could see what an agent read — and stop it.",
+        "makes": "permission to run work unwatched",
+        "partly": "You could see what it read, or stop it — one is in place, not both.",
+        "no": "Neither the record nor the stop is in place.",
+        "next": "Keep a record of each run, and a way to stop it."
+      },
+      {
+        "area": "A check before it goes out",
+        "group": 1,
+        "q": "Is there a check before an agent's work goes out?",
+        "hint": "A person looks at what leaves the practice — a letter, a drawing, a report.",
+        "yes": "There is a check before an agent's work goes out.",
+        "makes": "unwatched work that still has a person where it matters",
+        "partly": "There is a check for some work; the rest goes out as it comes.",
+        "no": "There is no check before an agent's work goes out.",
+        "next": "Set the check: a person looks before anything goes out."
+      }
+    ]
+}
+</script>
+<script>
+(function(){
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('assessment-data').textContent);
+  const Q = DATA.questions, G = DATA.groups, N = Q.length, P = DATA.profile;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const LABEL = {yes:'Yes', partly:'Partly', no:'No'};
+  const answers = new Array(N).fill(null);
+  const profile = {role:null, disc:null, size:null};   // the three taps: role, discipline, practice size
+  let pick = null;                                     // "what would you want next?"
+  let cur = 0, hist = false, last = null;
+  try{ history.scrollRestoration = 'manual'; }catch(e){}
+  try{ history.replaceState(null, ''); }catch(e){}
+
+  // One screen at a time: 'start', 'profile', a question index, or 'result'.
+  function show(target){
+    const p = target === 'start' ? 'start' : target === 'profile' ? 'profile' : target === 'result' ? 'result' : 'quiz';
+    document.body.dataset.phase = p;
+    $('start-card').hidden = p !== 'start';
+    $('profile-card').hidden = p !== 'profile';
+    $('side-start').hidden = !(p === 'start' || p === 'profile');
+    $('outline').hidden = p !== 'quiz';
+    $('qcard').hidden = p !== 'quiz';
+    $('result-view').hidden = p !== 'result';
+    if(p === 'profile'){ drawProfile(); }
+    if(p === 'quiz'){ cur = target; drawQuestion(); }
+    if(p === 'result'){ drawResult(); }
+    if(window.scrollY > 0) window.scrollTo(0, 0);
+  }
+  // Each forward move adds a history entry, so the phone's back button goes to the previous screen, not off the page.
+  function go(target){
+    try{ history.pushState({t:target}, ''); hist = true; }catch(e){ hist = false; }
+    show(target);
+  }
+  function restore(st){
+    const t = st && st.t !== undefined ? st.t : 'start';
+    if(t === 'start' || t === 'profile'){ show(t); return; }
+    const first = answers.indexOf(null);   // cannot stand past the first unanswered question
+    if(t === 'result'){ show(first === -1 ? 'result' : first); }
+    else{ show(Math.min(t, first === -1 ? N - 1 : first)); }
+  }
+  window.addEventListener('popstate', e => restore(e.state));
+  function goBack(fallback){
+    if(hist && history.state && history.state.t !== undefined){ history.back(); }
+    else{ show(fallback); }
+  }
+
+  // ---- the three taps ----
+  function opt(list, v, field){ const o = P[list].find(o => o.v === v); return o ? o[field] : ''; }
+  function chips(el, list, current){
+    el.innerHTML = P[list].map(o => '<button type="button" class="chip' + (o.v === current ? ' on' : '') + '" data-v="' + o.v + '" aria-pressed="' + (o.v === current) + '">' + esc(o.label) + '</button>').join('');
+  }
+  function drawProfile(){
+    chips($('pick-role'), 'roles', profile.role);
+    chips($('pick-disc'), 'disciplines', profile.disc);
+    chips($('pick-size'), 'sizes', profile.size);
+    $('pnote').textContent = '';
+    document.querySelectorAll('#profile-card .pick').forEach(p => p.classList.remove('miss'));
+    const card = $('profile-card');
+    card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+    $('profile-h').focus({preventScroll:true});
+  }
+  $('profile-card').addEventListener('click', e => {
+    const c = e.target.closest('.chip');
+    if(!c) return;
+    const p = c.closest('.pick');
+    profile[p.dataset.p] = c.dataset.v;
+    p.classList.remove('miss');
+    p.querySelectorAll('.chip').forEach(b => { const on = b === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if(profile.role && profile.disc && profile.size) $('pnote').textContent = '';
+  });
+  $('profile-btn').addEventListener('click', () => {
+    const missing = ['role', 'disc', 'size'].filter(k => !profile[k]);
+    if(missing.length){
+      missing.forEach(k => document.querySelector('#profile-card .pick[data-p="' + k + '"]').classList.add('miss'));
+      $('pnote').textContent = 'Choose one from each line, then start.';
+      document.querySelector('#profile-card .pick[data-p="' + missing[0] + '"] .chip').focus();
+      return;
+    }
+    go(0);
+  });
+  $('back-profile').addEventListener('click', () => goBack('start'));
+
+  // ---- the ten questions ----
+  function drawOutline(){
+    let html = '';
+    G.forEach((g, gi) => {
+      html += '<div><div class="olabel">' + esc(g.label) + '</div><ol>';
+      Q.forEach((q, k) => {
+        if(q.group !== gi) return;
+        const cls = k === cur ? 'cur' : answers[k] ? 'done' : 'todo';
+        const inner = '<span class="n">' + (k + 1) + '</span><span>' + esc(q.area) + '</span>';
+        html += k < cur
+          ? '<li class="' + cls + '"><button type="button" data-k="' + k + '" aria-label="Back to question ' + (k + 1) + ': ' + esc(q.area) + '">' + inner + '</button></li>'
+          : '<li class="' + cls + '">' + inner + '</li>';
+      });
+      html += '</ol></div>';
+    });
+    $('outline').innerHTML = html;
+  }
+  function drawQuestion(){
+    const q = Q[cur];
+    $('fill').style.width = ((cur + 1) / N * 100) + '%';
+    $('track').setAttribute('aria-valuenow', String(cur + 1));
+    $('track').setAttribute('aria-valuetext', 'Question ' + (cur + 1) + ' of ' + N);
+    $('pnum').textContent = 'Question ' + (cur + 1) + ' of ' + N;
+    $('qkicker').textContent = G[q.group].label;
+    $('qtext').textContent = q.q;
+    $('qhint').textContent = q.hint;
+    document.querySelectorAll('.ans').forEach(b => b.setAttribute('aria-pressed', answers[cur] === b.dataset.a ? 'true' : 'false'));
+    drawOutline();
+    const card = $('qcard');
+    card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+    $('qtext').focus({preventScroll:true});
+  }
+  $('start-btn').addEventListener('click', () => go('profile'));
+  document.querySelectorAll('.ans').forEach(b => b.addEventListener('click', () => {
+    answers[cur] = b.dataset.a;
+    go(cur + 1 < N ? cur + 1 : 'result');
+  }));
+  $('back').addEventListener('click', () => goBack(cur === 0 ? 'profile' : cur - 1));
+  $('outline').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]');
+    if(b) go(Number(b.dataset.k));
+  });
+
+  // ---- the logic, in full ----
+  // Three counters; the Yes items; the Partly and No items, No first, each in the order asked; the first three of those as next steps.
+  function compute(){
+    const r = {yes:[], gaps:[], counts:{yes:0, partly:0, no:0}};
+    Q.forEach((q, k) => {
+      const a = answers[k];
+      if(a) r.counts[a]++;
+      if(a === 'yes') r.yes.push(k); else r.gaps.push(k);
+    });
+    r.gaps.sort((a, b) => (answers[a] === 'no' ? 0 : 1) - (answers[b] === 'no' ? 0 : 1) || a - b);
+    return r;
+  }
+  const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const frame = () => (opt('disciplines', profile.disc, 'phrase') || 'a practice') + ' ' + (opt('sizes', profile.size, 'phrase') || '');
+  const roleLead = () => { const role = opt('roles', profile.role, 'phrase'); return role ? 'For ' + role + ', ' : ''; };
+  // The opening two sentences, personalised by template from the three taps and the weakest answer.
+  function verdictText(r){
+    const where = 'In ' + frame() + ', ';
+    const lead = roleLead();
+    if(!r.gaps.length) return where + 'nothing on this list is missing. ' + lead + (lead ? 'the' : 'The') + ' next thing to look at is which piece of information work to hand over first.';
+    const k = r.gaps[0];
+    return where + 'the thing most likely to trip AI up today is this: ' + Q[k][answers[k]] + ' ' + lead + (lead ? 'the' : 'The') + ' first step is to ' + lower(Q[k].next);
+  }
+  function drawResult(){
+    const r = compute();
+    last = r;
+    $('verdict').textContent = verdictText(r);
+    $('c-yes').textContent = r.counts.yes;
+    $('c-partly').textContent = r.counts.partly;
+    $('c-no').textContent = r.counts.no;
+    $('yes-list').innerHTML = r.yes.length
+      ? r.yes.map(k => '<li class="row now"><div class="say">' + esc(Q[k].yes) + '</div><div class="makes"><b>Makes possible:</b> ' + esc(Q[k].makes) + '</div></li>').join('')
+      : '<li><p class="empty">Nothing on this list yet. That is worth knowing: every item here is a starting point, and the first ones to look at are below.</p></li>';
+    $('gap-list').innerHTML = r.gaps.length
+      ? r.gaps.map(k => {
+          const cls = answers[k] === 'no' ? 'not' : 'part';
+          return '<li class="row ' + cls + '"><div class="say"><span class="tag ' + cls + '">' + LABEL[answers[k]] + ':</span> ' + esc(Q[k][answers[k]]) + '</div></li>';
+        }).join('')
+      : '<li><p class="empty">Nothing on this list is missing. If that is how the business really works on an ordinary week, the setup is there.</p></li>';
+    $('gap-sub').textContent = r.gaps.length ? 'No answers first, then Partly, in the order asked.' : '';
+    const n = r.gaps.length;
+    $('next-sub').textContent = n === 0 ? '' : n === 1 ? 'One answer came back short. The next step for it:' : n === 2 ? 'Two answers came back short. The next step for each:' : 'Your three weakest answers, weakest first — and the next step for each.';
+    $('next-list').innerHTML = n === 0
+      ? '<li><span class="n">–</span><span class="say">You answered yes to all ten. The next thing to look at is which piece of information work to hand over first. <a href="index.html">The map shows where AI can help today →</a></span></li>'
+      : r.gaps.slice(0, 3).map((k, j) => '<li><span class="n">' + (j + 1) + '</span><div><div class="say">' + esc(Q[k][answers[k]]) + '</div><div class="makes"><b>Next step:</b> ' + esc(Q[k].next) + '</div></div><a href="what-good-looks-like.html">What good looks like →</a></li>').join('');
+    chips($('next-pick'), 'next', pick);
+    $('send').href = mailto(r);
+    $('result-view').focus({preventScroll:true});
+  }
+  $('next-pick').addEventListener('click', e => {
+    const c = e.target.closest('.chip');
+    if(!c) return;
+    pick = c.dataset.v;
+    $('next-pick').querySelectorAll('.chip').forEach(b => { const on = b === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if(last) $('send').href = mailto(last);
+  });
+  $('change').addEventListener('click', () => goBack(N - 1));
+  $('again').addEventListener('click', () => { answers.fill(null); pick = null; go(0); });
+
+  // ---- the send text ----
+  // The three sections as plain text in a draft email, opened in the reader's own mail program. Nothing is sent by this page.
+  function mailto(r){
+    const plain = s => String(s).replace(/–/g, '-');
+    const role = opt('roles', profile.role, 'phrase');
+    const frameMail = (opt('disciplines', profile.disc, 'phrase') || 'a practice') + ' of ' + opt('sizes', profile.size, 'label') + ' people';
+    const head = role ? 'I answered as ' + role + ' in ' + frameMail + '.' : 'I answered for ' + frameMail + '.';
+    const want = pick ? lower(opt('next', pick, 'label')) : '(not chosen)';
+    const L = [];
+    L.push(plain(head));
+    L.push(plain("What I'd want next: " + want));
+    L.push('');
+    L.push('Yes: ' + r.counts.yes + ' | Partly: ' + r.counts.partly + ' | No: ' + r.counts.no);
+    L.push('');
+    // Kept short on purpose: mail programs cut long "mailto" links at about two thousand characters.
+    L.push('WHAT YOU ARE ALREADY DOING RIGHT');
+    if(r.yes.length){ r.yes.forEach(k => L.push('- ' + Q[k].yes)); } else { L.push('- None yet.'); }
+    L.push('');
+    L.push("WHAT YOU DON'T KNOW YET THAT YOU SHOULD BE DOING");
+    if(r.gaps.length){
+      ['no', 'partly'].forEach(a => {
+        const ks = r.gaps.filter(k => answers[k] === a);
+        if(ks.length){ L.push(LABEL[a] + ':'); ks.forEach(k => L.push('- ' + Q[k][a])); }
+      });
+    } else { L.push('- None. All ten answered yes.'); }
+    L.push('');
+    L.push('WHAT TO LOOK AT NEXT');
+    r.gaps.slice(0, 3).forEach((k, j) => L.push((j + 1) + '. ' + Q[k].next));
+    if(!r.gaps.length) L.push('- None. All ten answered yes.');
+    const disc = opt('disciplines', profile.disc, 'label');
+    const subject = 'Assessment result: ' + (profile.disc && profile.disc !== 'other' ? plain(disc) + ', ' : '') + plain(opt('sizes', profile.size, 'label') || '') + ' people';
+    return 'mailto:avenire.aec@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(L.join('\r\n'));
+  }
+
+  show('start');
+})();
+</script>
+</body>
+</html>
