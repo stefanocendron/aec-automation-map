@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Where does your business stand? · AEC Automation Map</title>
-<meta name="description" content="A ten-minute check of which repeatable tasks your practice could hand to an AI setup first — and what is missing to do it. Three taps about you, ten questions, three buttons each. At the end: what you are already doing right, what you don't know yet that you should be doing, and what to look at next.">
+<meta name="description" content="A ten-minute check of how AI fits your work today — and what is missing to hand it a task. Three taps about you, ten questions, three buttons each. At the end: what you are already doing right, what you don't know yet that you should be doing, and what to look at next.">
 <script>document.documentElement.className='js'</script>
 <style>
 :root{--bg:#fafaf9;--panel:#fff;--ink:#1c1917;--mute:#57534e;--line:#e7e5e4;--now:#15803d;--now-bg:#dcfce7;--part:#b45309;--part-bg:#fef3c7;--not:#b91c1c;--not-bg:#fee2e2;--accent:#0f766e}
@@ -148,12 +148,12 @@ h2.q{font-size:23px}
   <div class="left">
   <div class="head">
     <h1>Where does your business stand?</h1>
-    <p class="lede lede-start">A ten-minute check of which repeatable tasks your practice could hand to an AI setup first — and what is missing to do it.</p>
+    <p class="lede lede-start">A ten-minute check of how AI fits your work today — and what is missing to hand it a task.</p>
     <p class="lede lede-result">Your result, built only from the ten answers you gave — and the three taps about you.</p>
   </div>
   <div class="side">
     <div class="two" id="side-start">
-      <p><b>Context</b> is what the AI needs to know to do a task — kept where a job can read it. Here: whether it is in place for ten tasks a practice repeats every week.</p>
+      <p><b>Context</b> is what the AI needs to know about your business to do a task — kept where it can read it, not dragged in every time.</p>
       <p><b>Infrastructure</b> is what makes it run: the schedules, the checks, the permissions — so things happen on their own, inside limits, and you can see what happened.</p>
     </div>
     <div class="outline" id="outline" hidden></div>
@@ -164,7 +164,7 @@ h2.q{font-size:23px}
     <div class="card start-card" id="start-card">
       <p class="kicker">How it works</p>
       <ol class="steps">
-        <li><b>Three taps about you,</b> then ten questions — each about a task a practice repeats every week, and whether an AI setup could take it. Answer for an ordinary week — not a good one.</li>
+        <li><b>Three taps about you,</b> then ten questions about how you use AI today — the chat, the context, what runs on its own. Answer for an ordinary week — not a good one.</li>
         <li><b>Three lists at the end.</b> What you are already doing right, what you don't know yet that you should be doing, and what to look at next.</li>
       </ol>
       <div class="key">
@@ -258,72 +258,72 @@ h2.q{font-size:23px}
       {"v": "nothing", "label": "Nothing yet"}
     ]
   },
-  "questions":     [
+  "questions":         [
       {
-        "area": "The weekly report",
+        "area": "AI in the work",
         "group": 0,
-        "q": "Does your weekly report pull from data that sits in one place, in the same shape each week?",
-        "hint": "Not the report itself — the numbers it needs. Could a job find them without asking?",
-        "yes": "The weekly report's data sits in one place, in the same shape each week.",
-        "makes": "a scheduled job that assembles the report every Monday",
-        "partly": "Some of the weekly report's data sits in one place. The rest is chased by hand.",
-        "no": "The weekly report's data is chased by hand every week.",
-        "next": "Put the weekly report's data in one place, in the same shape each week."
+        "q": "Do you use an AI chat for real work — not just trying it out?",
+        "hint": "Writing, checking, researching, drafting — in an ordinary week, not in a demo.",
+        "yes": "AI chat is part of the work — in an ordinary week, not just a trial.",
+        "makes": "a starting point: the chat is where the first task gets handed over",
+        "partly": "AI chat is used here and there, for trying things out.",
+        "no": "AI chat is not used in the work yet.",
+        "next": "Pick one small task and do it with an AI chat this week."
       },
       {
-        "area": "The planner's comments",
+        "area": "A workflow in place",
         "group": 0,
-        "q": "When the planner's comments arrive, are they kept with the scheme they refer to?",
-        "hint": "The letter, the drawings it points at, the reply — together, so a job could draft the point-by-point reply.",
-        "yes": "The planner's comments are kept with the scheme they refer to.",
-        "makes": "a job that drafts the point-by-point reply",
-        "partly": "Some planning correspondence is kept with the scheme; some is in inboxes.",
-        "no": "Planning comments live in inboxes, apart from the scheme.",
-        "next": "Keep the planner's comments with the scheme they refer to."
+        "q": "Do you have any AI workflow in place — a task that AI does the same way every time?",
+        "hint": "Not a chat you reopen — a task with steps that run again: a check, a draft, a report.",
+        "yes": "At least one task is done by AI the same way every time.",
+        "makes": "a task to grow from: the first workflow is the seed of the setup",
+        "partly": "A task is done with AI sometimes, but not the same way every time.",
+        "no": "No task is done by AI the same way every time yet.",
+        "next": "Choose one repeated task and do it with AI the same way three times."
       },
       {
-        "area": "The drawing check",
+        "area": "Context every time",
         "group": 0,
-        "q": "For a drawing check, is 'what to check' written down as a list?",
-        "hint": "Not the standard's name — the checks themselves, so a job could run them overnight.",
-        "yes": "What to check on a drawing is written down as a list.",
-        "makes": "an overnight job that runs the checks and lists what fails",
-        "partly": "Some checks are written down; the rest are in a checker's head.",
-        "no": "What to check on a drawing lives in a checker's head.",
-        "next": "Write down the checks for one drawing type as a list."
+        "q": "When you give AI a task, does it know your business — or do you explain it every time?",
+        "hint": "Dragging documents in, pasting the brief, re-telling the standards — every session.",
+        "yes": "The AI knows the business without it being explained every time.",
+        "makes": "a second brain the AI reads before it starts",
+        "partly": "Some context is kept for the AI; the rest is given again every time.",
+        "no": "Every session starts from zero — the context is dragged in by hand.",
+        "next": "Keep the context the AI needs for one task in a place it can read."
       },
       {
-        "area": "The Design and Access Statement",
+        "area": "Answers that fit",
         "group": 0,
-        "q": "For a Design and Access Statement, are the brief, the drawings and the standards kept together where a tool can read them?",
-        "hint": "The three inputs the statement needs — in one place, not across three inboxes.",
-        "yes": "The brief, the drawings and the standards for a statement are kept together, readable by a tool.",
-        "makes": "a job that drafts the statement first, for a person to edit",
-        "partly": "Some inputs are together; others are found by asking.",
-        "no": "The inputs for a statement are found by asking, each time.",
-        "next": "Keep the brief, the drawings and the standards for one statement together."
+        "q": "When AI answers, does it sound like it knows your project — or like a generic answer?",
+        "hint": "Generic answers, invented details, results that need rewriting — because it lacks your context.",
+        "yes": "The answers sound like they know the project.",
+        "makes": "work that needs a check, not a rewrite",
+        "partly": "Some answers are tailored; many are generic and get rewritten.",
+        "no": "Most answers are generic — right for the sector, wrong for the project.",
+        "next": "Give the AI the project's standards and decisions before the next task."
       },
       {
-        "area": "Meeting actions",
+        "area": "Repeated from zero",
         "group": 0,
-        "q": "After a meeting, are the actions written where a job could remind the right people?",
-        "hint": "Who, what, by when — in one place, not in notes nobody reopens.",
-        "yes": "Meeting actions are written where a job could remind the right people.",
-        "makes": "reminders that follow up the actions until they are closed",
-        "partly": "Some actions are written down; reminders depend on a person remembering.",
-        "no": "Meeting actions stay in notes nobody reopens.",
-        "next": "Write meeting actions in one place, with who and by when."
+        "q": "For a task you repeat, does the AI start from what was done last time — or from zero?",
+        "hint": "Compiling the document again, re-editing the same file, reloading everything — every time.",
+        "yes": "A repeated task starts from what was done last time.",
+        "makes": "a task that gets faster each time it runs",
+        "partly": "Some repeated tasks keep their context; others start from zero.",
+        "no": "Every repeated task starts from zero — the same work is redone by hand.",
+        "next": "Keep one repeated task's work and context where the AI can pick it up."
       },
       {
-        "area": "The model's data",
+        "area": "Project information",
         "group": 0,
-        "q": "Is the data that goes into the model — schedules, room data — in one place, in a known shape?",
-        "hint": "So a job could populate the model instead of someone typing it in.",
-        "yes": "The model's data is in one place, in a known shape.",
-        "makes": "a job that populates the model from the schedule",
-        "partly": "Some of the model's data is in one place; some is typed by hand.",
-        "no": "The model's data is typed in by hand, each time.",
-        "next": "Put the model's data in one place, in one shape."
+        "q": "Is there a place where all the information about your projects is saved — where an AI could read it?",
+        "hint": "Not a folder per person — one place for the project: documents, decisions, correspondence.",
+        "yes": "All the information about a project is saved in one place an AI could read.",
+        "makes": "a search that answers with the project's own information",
+        "partly": "Some project information is in one place; the rest is scattered across people and inboxes.",
+        "no": "Project information is scattered — in people's heads, inboxes, and personal folders.",
+        "next": "Choose one project and put its information in one place."
       },
       {
         "area": "Keeping what mattered",
@@ -350,9 +350,9 @@ h2.q{font-size:23px}
       {
         "area": "See it and stop it",
         "group": 1,
-        "q": "If an agent did something wrong, could you see what it read — and stop it?",
+        "q": "If an AI did something wrong, could you see what it read — and stop it?",
         "hint": "A record of each run, and a way to switch it off.",
-        "yes": "You could see what an agent read — and stop it.",
+        "yes": "You could see what an AI read — and stop it.",
         "makes": "permission to run work unwatched",
         "partly": "You could see what it read, or stop it — one is in place, not both.",
         "no": "Neither the record nor the stop is in place.",
@@ -361,12 +361,12 @@ h2.q{font-size:23px}
       {
         "area": "A check before it goes out",
         "group": 1,
-        "q": "Is there a check before an agent's work goes out?",
+        "q": "Is there a check before an AI's work goes out?",
         "hint": "A person looks at what leaves the practice — a letter, a drawing, a report.",
-        "yes": "There is a check before an agent's work goes out.",
+        "yes": "There is a check before an AI's work goes out.",
         "makes": "unwatched work that still has a person where it matters",
         "partly": "There is a check for some work; the rest goes out as it comes.",
-        "no": "There is no check before an agent's work goes out.",
+        "no": "There is no check before an AI's work goes out.",
         "next": "Set the check: a person looks before anything goes out."
       }
     ]
